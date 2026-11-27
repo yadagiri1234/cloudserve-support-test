@@ -13,12 +13,13 @@ from __future__ import annotations
 import json
 import logging
 import threading
+import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, StateGraph
 
-from src import calibration, config, kill_switch
+from src import calibration, config, kill_switch, metrics
 from src.classify import Classification, classify
 from src.ingest import NormalisedTicket, normalise
 from src.llm_providers import LLMClient
@@ -478,13 +479,42 @@ def _get_graph():
         return _graph
 
 
+def _record_metrics(result: TicketResult, channel: str, cls: Classification | None,
+                    started: float) -> None:
+    """Record per-ticket metrics once (Requirements 14.2-14.4, 12.8). Never raises.
+
+    PII, guardrail, provider-failure and log-write counters are incremented at their own
+    call sites and are deliberately not touched here.
+    """
+    try:
+        metrics.TICKETS.labels(channel=channel or "unknown", outcome=result.action).inc()
+        metrics.LATENCY.observe(max(0.0, time.perf_counter() - started))
+        if cls is not None and cls.source != "skipped" and result.confidence is not None:
+            metrics.CONFIDENCE.observe(min(1.0, max(0.0, float(result.confidence))))
+        metrics.KILL_SWITCH_ACTIVE.set(1 if kill_switch.is_active() else 0)
+        metrics.OFFLINE_MODE.set(1 if get_llm_client().is_offline else 0)
+    except Exception as exc:  # noqa: BLE001 - metrics must never break ticket processing
+        logger.debug("metrics recording failed: %s: %s", type(exc).__name__, exc)
+
+
 def process_ticket(raw: Any, decision_log: DecisionLog | None = None) -> TicketResult:
     """Process one raw ticket record and return its result. Never raises."""
+    started = time.perf_counter()
+    channel_box: dict[str, Any] = {}
+    result = _process_ticket(raw, decision_log, channel_box)
+    _record_metrics(result, channel_box.get("channel", "unknown"), channel_box.get("cls"), started)
+    return result
+
+
+def _process_ticket(raw: Any, decision_log: DecisionLog | None,
+                    channel_box: dict[str, Any]) -> TicketResult:
     try:
         log = decision_log if decision_log is not None else get_default_decision_log()
         state = _get_graph().invoke({"raw": raw, "log": log})
         ticket = state.get("ticket")
         cls = state.get("classification")
+        channel_box["channel"] = ticket.channel if ticket is not None else "unknown"
+        channel_box["cls"] = cls
         passages = state.get("passages") or []
         sources_used = [(p.doc_id, p.score) for p in passages]
         action = state.get("action", "escalate")
