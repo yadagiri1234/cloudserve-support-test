@@ -174,11 +174,16 @@ def run(input_path: Path, output_dir: Path, decision_log_path: Path | None = Non
     malformed = 0
     csv_path = output_dir / "per_ticket.csv"
     try:
-        with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        with csv_path.open("w", newline="", encoding="utf-8") as handle, \
+                (output_dir / "answers.jsonl").open("w", encoding="utf-8") as answers_handle:
             writer = csv.writer(handle)
             writer.writerow(CSV_COLUMNS)
             for raw in iter_tickets(input_path):
                 result = _safe_process(raw, decision_log)
+                if result.customer_text:
+                    answers_handle.write(json.dumps(
+                        {"ticket_id": result.ticket_id, "customer_text": result.customer_text,
+                         "citations": [list(c) for c in result.citations]}) + "\n")
                 if result.is_malformed or isinstance(raw, _MalformedLine):
                     malformed += 1
                 results.append(result)
