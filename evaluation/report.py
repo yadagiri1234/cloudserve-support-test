@@ -232,7 +232,7 @@ def compare_targets(metrics: dict, fairness: dict) -> dict:
     ``met``, ``not met`` or ``not available``; ``achieved`` is never altered.
     """
     metrics = metrics if isinstance(metrics, dict) else {}
-    pii = _find(metrics, ("pii_detections", "pii_in_outbound", "pii_outbound"))
+    pii = _find(metrics, ("pii_in_outbound_answers", "pii_in_outbound", "pii_outbound", "pii_detections"))
     specs = [
         ("fcr_pct", ">= 60", lambda v: v >= 60, _find(metrics, ("fcr_pct", "fcr"))),
         ("mean_response_s", "< 300 s (5 min)", lambda v: v < 300, _find(metrics, ("mean_response_s",))),
