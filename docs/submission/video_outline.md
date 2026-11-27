@@ -48,28 +48,28 @@ Business, technical, then governance figures, as listed below.
 
 ### Business figures
 
-- `fcr_pct`: TODO(run harness)
-- `mean_response_s`: TODO(run harness)
-- `median_response_s`: TODO(run harness)
-- `escalation_rate_pct`: TODO(run harness)
-- `csat_proxy`: TODO(run harness)
+- `fcr_pct`: 75.0
+- `mean_response_s`: 0.575752
+- `median_response_s`: 0.168789
+- `escalation_rate_pct`: 25.0
+- `csat_proxy`: 2.683
 
 ### Technical figures
 
-- `classification_accuracy_pct`: TODO(run harness)
-- `precision_macro_pct`: TODO(run harness)
-- `retrieval_hit_rate_pct`: TODO(run harness)
-- `latency_p50_s`: TODO(run harness)
-- `latency_p95_s`: TODO(run harness)
-- `availability_pct`: TODO(run harness)
+- `classification_accuracy_pct`: 100.0
+- `precision_macro_pct`: 100.0
+- `retrieval_hit_rate_pct`: 94.34
+- `latency_p50_s`: 0.163437
+- `latency_p95_s`: 0.474277
+- `availability_pct`: 100.0
 
 ### Governance figures
 
-- `decisions_logged`: TODO(run harness)
-- `pii_detections`: TODO(run harness)
-- `calibration_error_pp`: TODO(run harness)
-- `hallucination_rate_pct`: TODO(run harness)
-- `citation_accuracy_pct`: TODO(run harness)
+- `decisions_logged`: 286
+- `pii_detections`: 0
+- `calibration_error_pp`: 1.26
+- `hallucination_rate_pct`: 0.0
+- `citation_accuracy_pct`: 100.0
 
 Spoken wording: TODO(user): spoken wording
 

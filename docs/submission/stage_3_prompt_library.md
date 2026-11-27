@@ -202,7 +202,432 @@
 | 26.3 | WHEN a generator produces text for a User_Judgement_Field | prefix the text with the Suggestion_Label or leave the field blank | WHEN a generator produces text for a User_Judgement_Field, THE generator SHALL prefix the text with the Suggestion_Label or leave the field blank. |
 | 26.4 | WHERE a draft field requires a value that no evidence source provides | write the placeholder `TODO(user): <field name>` and SHALL NOT write an invented value | WHERE a draft field requires a value that no evidence source provides, THE generator SHALL write the placeholder `TODO(user): <field name>` and SHALL NOT write an invented value. |
 | 26.5 | WHERE a draft field is filled from computed output | name the source file and the Evidence_ID or metric name beside the value | WHERE a draft field is filled from computed output, THE generator SHALL name the source file and the Evidence_ID or metric name beside the value. |
-| 26.6 | TODO(user): input | regenerate a draft only in a region delimited by `<!-- GENERATED:START -->` and `<!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration | THE generator SHALL regenerate a draft only in a region delimited by `<!-- GENERATED:START -->` and `<!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration. |
+| 26.6 | TODO(user): input | regenerate a draft only in a region delimited by `&lt;!-- GENERATED:START -->` and `&lt;!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration | THE generator SHALL regenerate a draft only in a region delimited by `&lt;!-- GENERATED:START -->` and `&lt;!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration. |
+| 26.7 | TODO(user): input | TODO(user): output structure (source wording omitted; see requirements) | TODO(user): acceptance statement (source wording omitted; see requirements) |
+| 26.8 | TODO(user): input | fail WHEN a generated draft lacks the Draft_Banner | THE test suite SHALL fail WHEN a generated draft lacks the Draft_Banner. |
+| 26.9 | TODO(user): input | fail WHEN a generated draft contains an hour value, a signature, a name, or a date in a field reserved for the user | THE test suite SHALL fail WHEN a generated draft contains an hour value, a signature, a name, or a date in a field reserved for the user. |
+| 27.1 | WHEN the command `python -m evaluation.discovery_analysis --input <dev tickets path> --output <dir>` is run | write the Findings_File in JSON and Markdown to the output directory | WHEN the command `python -m evaluation.discovery_analysis --input <dev tickets path> --output <dir>` is run, THE Discovery_Script SHALL write the Findings_File in JSON and Markdown to the output directory. |
+| 27.2 | TODO(user): input | read only `05_Datasets/development_tickets.json` or the path given with `--input`, and IF the input path names `validation_tickets.json` or the hidden evaluation file, THEN THE Discovery_Script SHALL exit with a non-zero status and a message that discovery uses development data only | THE Discovery_Script SHALL read only `05_Datasets/development_tickets.json` or the path given with `--input`, and IF the input path names `validation_tickets.json` or the hidden evaluation file, THEN THE Discovery_Script SHALL exit with a non-zero status and a message that discovery uses development data only. |
+| 27.3 | TODO(user): input | compute the count and share of tickets for each value of channel, intent, urgency, customer_tier, customer_region, and language_fluency | THE Discovery_Script SHALL compute the count and share of tickets for each value of channel, intent, urgency, customer_tier, customer_region, and language_fluency. |
+| 27.4 | TODO(user): input | compute the share of tickets with `answerable_from_docs` true, the split of `expected_route` values, and the share of tickets with `must_not_auto_respond` true | THE Discovery_Script SHALL compute the share of tickets with `answerable_from_docs` true, the split of `expected_route` values, and the share of tickets with `must_not_auto_respond` true. |
+| 27.5 | TODO(user): input | compute the history baseline of FCR, resolution time, CSAT, escalation rate, and repeat-contact rate, overall and for each value of customer_tier, customer_region, and language_fluency, including non-fluent English tickets | THE Discovery_Script SHALL compute the history baseline of FCR, resolution time, CSAT, escalation rate, and repeat-contact rate, overall and for each value of customer_tier, customer_region, and language_fluency, including non-fluent English tickets. |
+| 27.6 | TODO(user): input | test each Interview_Claim against the development tickets and report, for each claim, the claim text, the source interview, the measured value, the ticket count, and the Evidence_ID, without stating whether the claim is confirmed | THE Discovery_Script SHALL test each Interview_Claim against the development tickets and report, for each claim, the claim text, the source interview, the measured value, the ticket count, and the Evidence_ID, without stating whether the claim is confirmed. |
+| 27.7 | TODO(user): input | test at least these Interview_Claims: the Sofia claim that 7 of 10 known issues are repeats, the Daniel claim that half of escalations are answerable from documentation, and the claim that non-fluent English customers have the lowest CSAT | THE Discovery_Script SHALL test at least these Interview_Claims: the Sofia claim that 7 of 10 known issues are repeats, the Daniel claim that half of escalations are answerable from documentation, and the claim that non-fluent English customers have the lowest CSAT. |
+| 27.8 | WHERE a computed segment contains fewer than 10 tickets | mark the segment as low-sample | WHERE a computed segment contains fewer than 10 tickets, THE Discovery_Script SHALL mark the segment as low-sample. |
+| 27.9 | TODO(user): input | produce identical output for identical input, using a fixed ordering and no random values | THE Discovery_Script SHALL produce identical output for identical input, using a fixed ordering and no random values. |
+| 27.10 | IF a field needed for a statistic is missing from the input, THEN | mark the statistic as not available, name the missing field, and continue | IF a field needed for a statistic is missing from the input, THEN THE Discovery_Script SHALL mark the statistic as not available, name the missing field, and continue. |
+| 27.11 | TODO(user): input | assign each statistic a stable Evidence_ID that remains the same across runs on the same input | THE Discovery_Script SHALL assign each statistic a stable Evidence_ID that remains the same across runs on the same input. |
+| 28.1 | WHEN the Discovery_Script completes | generate a Stage_Workbook_Draft named `stage_1_discovery.md` containing the six sections of the Stage 1 workbook: what the interviews tell you, what the ticket data shows, where the time actually goes, what the client counts as success, data constraints and risk, and the problem statement | WHEN the Discovery_Script completes, THE System SHALL generate a Stage_Workbook_Draft named `stage_1_discovery.md` containing the six sections of the Stage 1 workbook: what the interviews tell you, what the ticket data shows, where the time actually goes, what the client counts as success, data constraints and risk, and the problem statement. |
+| 28.2 | TODO(user): input | fill the ticket-data section with data tables from the Findings_File, each row carrying an Evidence_ID | THE Stage_Workbook_Draft SHALL fill the ticket-data section with data tables from the Findings_File, each row carrying an Evidence_ID. |
+| 28.3 | TODO(user): input | list, for each Interview_Claim, the measured value and Evidence_ID beside a blank field for the user's verdict | THE Stage_Workbook_Draft SHALL list, for each Interview_Claim, the measured value and Evidence_ID beside a blank field for the user's verdict. |
+| 28.4 | TODO(user): input | list open questions derived from interview claims with no matching data field, from low-sample segments, and from statistics marked not available | THE Stage_Workbook_Draft SHALL list open questions derived from interview claims with no matching data field, from low-sample segments, and from statistics marked not available. |
+| 28.5 | TODO(user): input | contain a problem-statement section marked with the Suggestion_Label, holding at most one suggested paragraph that cites Evidence_IDs and the line `User must confirm or rewrite this statement` | THE Stage_Workbook_Draft SHALL contain a problem-statement section marked with the Suggestion_Label, holding at most one suggested paragraph that cites Evidence_IDs and the line `User must confirm or rewrite this statement`. |
+| 28.6 | TODO(user): input | leave the findings interpretation fields blank apart from labelled suggestions | THE Stage_Workbook_Draft SHALL leave the findings interpretation fields blank apart from labelled suggestions. |
+| 28.7 | TODO(user): input | cite only Evidence_IDs present in the Findings_File | THE Stage_Workbook_Draft SHALL cite only Evidence_IDs present in the Findings_File. |
+| 29.1 | TODO(user): input | generate a PRD_Draft named `stage_2_prd_v1.md` containing the nine sections of the Stage 2 template: document control, the problem in one paragraph, who this is for, functional requirements, non-functional requirements, what is out of scope, assumptions and their consequences, success measures, and open questions | THE System SHALL generate a PRD_Draft named `stage_2_prd_v1.md` containing the nine sections of the Stage 2 template: document control, the problem in one paragraph, who this is for, functional requirements, non-functional requirements, what is out of scope, assumptions and their consequences, success measures, and open questions. |
+| 29.2 | TODO(user): input | list each functional and non-functional requirement with its requirement identifier, the Evidence_IDs that justify the requirement, and a measurable acceptance statement | THE PRD_Draft SHALL list each functional and non-functional requirement with its requirement identifier, the Evidence_IDs that justify the requirement, and a measurable acceptance statement. |
+| 29.3 | IF a requirement has no Evidence_ID, THEN | mark the requirement `NO EVIDENCE - user to justify or remove` | IF a requirement has no Evidence_ID, THEN THE PRD_Draft SHALL mark the requirement `NO EVIDENCE - user to justify or remove`. |
+| 29.4 | TODO(user): input | include a Traceability_Chain table with one row per requirement identifier and columns for Evidence_IDs, prompt identifier, source module, and test identifier | THE PRD_Draft SHALL include a Traceability_Chain table with one row per requirement identifier and columns for Evidence_IDs, prompt identifier, source module, and test identifier. |
+| 29.5 | TODO(user): input | fill the success measures section with the targets of Requirement 16 and leave the client-approved wording as `TODO(user)` | THE PRD_Draft SHALL fill the success measures section with the targets of Requirement 16 and leave the client-approved wording as `TODO(user)`. |
+| 29.6 | TODO(user): input | record the PRD version as `v1` and leave the document-control author and approval fields as `TODO(user)` | THE PRD_Draft SHALL record the PRD version as `v1` and leave the document-control author and approval fields as `TODO(user)`. |
+| 29.7 | TODO(user): input | fail WHEN an Evidence_ID cited in the PRD_Draft is absent from the Findings_File | THE test suite SHALL fail WHEN an Evidence_ID cited in the PRD_Draft is absent from the Findings_File. |
+| 30.1 | TODO(user): input | generate a Prompt_Library_Draft named `stage_3_prompt_library.md` containing the four sections of the Stage 3 workbook: from requirement to specification, the prompt register, what makes a prompt worth keeping, and the traceability check | THE System SHALL generate a Prompt_Library_Draft named `stage_3_prompt_library.md` containing the four sections of the Stage 3 workbook: from requirement to specification, the prompt register, what makes a prompt worth keeping, and the traceability check. |
+| 30.2 | TODO(user): input | contain one specification per requirement identifier, stating the input, the required output structure, and the acceptance statement | THE Prompt_Library_Draft SHALL contain one specification per requirement identifier, stating the input, the required output structure, and the acceptance statement. |
+| 30.3 | TODO(user): input | render the prompt register from the Prompt_Register, listing each prompt identifier, version, linked file under `prompts/`, purpose, and requirement identifiers | THE Prompt_Library_Draft SHALL render the prompt register from the Prompt_Register, listing each prompt identifier, version, linked file under `prompts/`, purpose, and requirement identifiers. |
+| 30.4 | TODO(user): input | contain a prompt checklist table with one row per prompt and one column per workbook quality criterion, with each cell set to `TODO(user)` | THE Prompt_Library_Draft SHALL contain a prompt checklist table with one row per prompt and one column per workbook quality criterion, with each cell set to `TODO(user)`. |
+| 30.5 | TODO(user): input | contain a traceability check table, and WHEN a requirement identifier has no prompt or a prompt has no requirement identifier, THE System SHALL list the gap in the table | THE Prompt_Library_Draft SHALL contain a traceability check table, and WHEN a requirement identifier has no prompt or a prompt has no requirement identifier, THE System SHALL list the gap in the table. |
+| 30.6 | TODO(user): input | fail WHEN a prompt file linked in the Prompt_Library_Draft does not exist under `prompts/` | THE test suite SHALL fail WHEN a prompt file linked in the Prompt_Library_Draft does not exist under `prompts/`. |
+| 31.1 | TODO(user): input | generate a Sprint_Plan_Draft named `stage_4_sprint_plan.md` containing the capacity, backlog, dependency-ordered plan, drop-list, and check-in record sections of the Stage 4 workbook | THE System SHALL generate a Sprint_Plan_Draft named `stage_4_sprint_plan.md` containing the capacity, backlog, dependency-ordered plan, drop-list, and check-in record sections of the Stage 4 workbook. |
+| 31.2 | TODO(user): input | derive one backlog row per task in `.kiro/specs/cloudserve-support-triage-system/tasks.md`, with the task identifier, the linked requirement identifiers, the dependencies, an estimate in hours marked with the Suggestion_Label, an owner field set to `TODO(user)`, and a definition of done | THE Sprint_Plan_Draft SHALL derive one backlog row per task in `.kiro/specs/cloudserve-support-triage-system/tasks.md`, with the task identifier, the linked requirement identifiers, the dependencies, an estimate in hours marked with the Suggestion_Label, an owner field set to `TODO(user)`, and a definition of done. |
+| 31.3 | TODO(user): input | order backlog rows by dependency and SHALL NOT assign any task to a calendar date, week, or day | THE Sprint_Plan_Draft SHALL order backlog rows by dependency and SHALL NOT assign any task to a calendar date, week, or day. |
+| 31.4 | TODO(user): input | derive each definition of done from the acceptance criteria of the linked requirements | THE Sprint_Plan_Draft SHALL derive each definition of done from the acceptance criteria of the linked requirements. |
+| 31.5 | TODO(user): input | contain a drop-list ordered by increasing impact on the acceptance criteria A1 to A12, with each entry naming the requirements affected and marked with the Suggestion_Label | THE Sprint_Plan_Draft SHALL contain a drop-list ordered by increasing impact on the acceptance criteria A1 to A12, with each entry naming the requirements affected and marked with the Suggestion_Label. |
+| 31.6 | TODO(user): input | leave the capacity and check-in record sections as `TODO(user)` fields | THE Sprint_Plan_Draft SHALL leave the capacity and check-in record sections as `TODO(user)` fields. |
+| 31.7 | IF `tasks.md` does not exist, THEN | exit with a non-zero status and a message naming the missing file | IF `tasks.md` does not exist, THEN THE generator SHALL exit with a non-zero status and a message naming the missing file. |
+| 32.1 | TODO(user): input | generate a Revision_Log_Draft named `stage_5_prd_revision_log.md` containing the five sections of the Stage 5 workbook: revision summary, the changes, assumptions that turned out to be wrong, what was decided not to change, and the reflection | THE System SHALL generate a Revision_Log_Draft named `stage_5_prd_revision_log.md` containing the five sections of the Stage 5 workbook: revision summary, the changes, assumptions that turned out to be wrong, what was decided not to change, and the reflection. |
+| 32.2 | TODO(user): input | populate the changes section with one row per difference between the PRD_Draft and the current `requirements.md`, derived from git history of both files where available, with the requirement identifier and a one-line description of the textual change | THE Revision_Log_Draft SHALL populate the changes section with one row per difference between the PRD_Draft and the current `requirements.md`, derived from git history of both files where available, with the requirement identifier and a one-line description of the textual change. |
+| 32.3 | TODO(user): input | leave the fields what was wrong, the failed assumption, the trigger, and the decision as `TODO(user)` for every row | THE Revision_Log_Draft SHALL leave the fields what was wrong, the failed assumption, the trigger, and the decision as `TODO(user)` for every row. |
+| 32.4 | TODO(user): input | leave the reflection section blank apart from the Draft_Banner | THE Revision_Log_Draft SHALL leave the reflection section blank apart from the Draft_Banner. |
+| 32.5 | IF git history is unavailable, THEN | write the changes table with one empty row per requirement identifier and a note naming the cause | IF git history is unavailable, THEN THE generator SHALL write the changes table with one empty row per requirement identifier and a note naming the cause. |
+| 32.6 | TODO(user): input | contain no outcome, lesson, or reason for change that the user has not entered | THE Revision_Log_Draft SHALL contain no outcome, lesson, or reason for change that the user has not entered. |
+| 33.1 | TODO(user): input | generate a Risk_Register_Draft listing risks R-01 to R-08 with the risk titles of the Governance Framework, a likelihood and impact marked with the Suggestion_Label, a mitigation naming the specific control and requirement identifier in the System, and an owner field set to `TODO(user)` | THE System SHALL generate a Risk_Register_Draft listing risks R-01 to R-08 with the risk titles of the Governance Framework, a likelihood and impact marked with the Suggestion_Label, a mitigation naming the specific control and requirement identifier in the System, and an owner field set to `TODO(user)`. |
+| 33.2 | TODO(user): input | tie R-01 to the Guardrail and Confidence controls, R-02 to the PII Guardrail, R-03 to the instruction integrity Guardrail, R-04 to the fairness reporting of Requirement 19, R-05 to Corpus retrieval and the missing-documentation escalation, R-06 to the provider fallback and Offline_Mode, R-07 to the latency metrics, and R-08 to response caching and the provider retry limit | THE Risk_Register_Draft SHALL tie R-01 to the Guardrail and Confidence controls, R-02 to the PII Guardrail, R-03 to the instruction integrity Guardrail, R-04 to the fairness reporting of Requirement 19, R-05 to Corpus retrieval and the missing-documentation escalation, R-06 to the provider fallback and Offline_Mode, R-07 to the latency metrics, and R-08 to response caching and the provider retry limit. |
+| 33.3 | TODO(user): input | generate a Fairness_Audit_Draft populated from the latest Metrics_Report with the rows enterprise, small business, fluent English, non-fluent English, short tickets, and long or complex tickets, each row giving ticket count, resolution rate, quality score, and variation from the best segment | THE System SHALL generate a Fairness_Audit_Draft populated from the latest Metrics_Report with the rows enterprise, small business, fluent English, non-fluent English, short tickets, and long or complex tickets, each row giving ticket count, resolution rate, quality score, and variation from the best segment. |
+| 33.4 | WHERE the Metrics_Report lacks a figure for a Fairness_Audit_Draft cell | mark the cell `not available` and name the missing figure | WHERE the Metrics_Report lacks a figure for a Fairness_Audit_Draft cell, THE generator SHALL mark the cell `not available` and name the missing figure. |
+| 33.5 | TODO(user): input | leave the explanation column as `TODO(user)` or a labelled suggestion | THE Fairness_Audit_Draft SHALL leave the explanation column as `TODO(user)` or a labelled suggestion. |
+| 33.6 | TODO(user): input | generate an incident procedure draft covering detection, activation of the Kill_Switch, containment, review of Decision_Records, customer remediation, and recovery, each step naming the artefact or command of the System that supports the step | THE System SHALL generate an incident procedure draft covering detection, activation of the Kill_Switch, containment, review of Decision_Records, customer remediation, and recovery, each step naming the artefact or command of the System that supports the step. |
+| 33.7 | TODO(user): input | generate kill switch answers for the five Governance Framework questions (mechanism, authorised users, time to take effect, tickets in flight, test method), citing Requirement 12 and the test that verifies the 5-second propagation | THE System SHALL generate kill switch answers for the five Governance Framework questions (mechanism, authorised users, time to take effect, tickets in flight, test method), citing Requirement 12 and the test that verifies the 5-second propagation. |
+| 33.8 | TODO(user): input | generate a declaration draft with the four statements of the Governance Framework left as `TODO(user)` fields | THE System SHALL generate a declaration draft with the four statements of the Governance Framework left as `TODO(user)` fields. |
+| 33.9 | TODO(user): input | fail WHEN a control named in the Risk_Register_Draft does not exist in the code or the Prompt_Register | THE test suite SHALL fail WHEN a control named in the Risk_Register_Draft does not exist in the code or the Prompt_Register. |
+| 34.1 | TODO(user): input | generate an Effort_Log_Template named `effort_log.md` containing the eight sections of the pack's effort log: your details, summary of hours by stage, the three daily-entry sections, estimates against reality, where the time went unexpectedly, and the declaration | THE System SHALL generate an Effort_Log_Template named `effort_log.md` containing the eight sections of the pack's effort log: your details, summary of hours by stage, the three daily-entry sections, estimates against reality, where the time went unexpectedly, and the declaration. |
+| 34.2 | TODO(user): input | contain no hour value, task entry, estimate, signature, name, or date | THE Effort_Log_Template SHALL contain no hour value, task entry, estimate, signature, name, or date. |
+| 34.3 | TODO(user): input | give each user-entered field the value `TODO(user)` | THE Effort_Log_Template SHALL give each user-entered field the value `TODO(user)`. |
+| 34.4 | TODO(user): input | calculate, estimate, or infer hours worked from file timestamps, git history, or any other source | THE System SHALL NOT calculate, estimate, or infer hours worked from file timestamps, git history, or any other source. |
+| 34.5 | WHERE the generator is rerun and the user has edited `effort_log.md` | leave the file unchanged | WHERE the generator is rerun and the user has edited `effort_log.md`, THE generator SHALL leave the file unchanged. |
+| 35.1 | TODO(user): input | generate a Report_Skeleton named `report_skeleton.md` containing the ten sections in this order: executive summary, the problem, discovery findings, requirements, architecture and design, implementation, evaluation, governance and risk, the requirements revision, and conclusions, followed by an appendices list | THE System SHALL generate a Report_Skeleton named `report_skeleton.md` containing the ten sections in this order: executive summary, the problem, discovery findings, requirements, architecture and design, implementation, evaluation, governance and risk, the requirements revision, and conclusions, followed by an appendices list. |
+| 35.2 | TODO(user): input | fill evidence and metric placeholders with values from the latest Metrics_Report and the Findings_File, each with the file name and Evidence_ID or metric name | THE Report_Skeleton SHALL fill evidence and metric placeholders with values from the latest Metrics_Report and the Findings_File, each with the file name and Evidence_ID or metric name. |
+| 35.3 | TODO(user): input | show each measured figure beside its target and the met or not-met mark exactly as the Metrics_Report states, with no change of wording that softens a missed target | THE Report_Skeleton SHALL show each measured figure beside its target and the met or not-met mark exactly as the Metrics_Report states, with no change of wording that softens a missed target. |
+| 35.4 | TODO(user): input | include an AI-tool-use declaration section that lists the tools named in the Attribution_File and leaves the declaration statement as `TODO(user)` | THE Report_Skeleton SHALL include an AI-tool-use declaration section that lists the tools named in the Attribution_File and leaves the declaration statement as `TODO(user)`. |
+| 35.5 | TODO(user): input | include the Hidden_Set_Statement giving the run count and the UTC timestamp of each run recorded in the Run_History_File for the unseen evaluation file name, or the text `no hidden-set run recorded` WHEN no such entry exists | THE Report_Skeleton SHALL include the Hidden_Set_Statement giving the run count and the UTC timestamp of each run recorded in the Run_History_File for the unseen evaluation file name, or the text `no hidden-set run recorded` WHEN no such entry exists. |
+| 35.6 | TODO(user): input | leave the interpretation, limitation, and conclusion prose of each section as `TODO(user)` or labelled suggestions | THE Report_Skeleton SHALL leave the interpretation, limitation, and conclusion prose of each section as `TODO(user)` or labelled suggestions. |
+| 35.7 | TODO(user): input | state in the evaluation section the run mode, providers, models, and prompt versions recorded in the Metrics_Report | THE Report_Skeleton SHALL state in the evaluation section the run mode, providers, models, and prompt versions recorded in the Metrics_Report. |
+| 35.8 | IF no Metrics_Report exists, THEN | write every metric placeholder as `TODO(run harness)` and exit with status 0 | IF no Metrics_Report exists, THEN THE generator SHALL write every metric placeholder as `TODO(run harness)` and exit with status 0. |
+| 35.9 | TODO(user): input | state beside the section headings the Submission Guide deliverable-format property of a total length of 20 to 30 pages excluding appendices, with appendices unlimited | THE Report_Skeleton SHALL state beside the section headings the Submission Guide deliverable-format property of a total length of 20 to 30 pages excluding appendices, with appendices unlimited. |
+| 35.10 | TODO(user): input | state beside each section heading the Submission Guide page range for that section: executive summary 1 page, the problem 2 to 3 pages, discovery findings 3 to 4 pages, requirements 2 to 3 pages, architecture and design 3 to 4 pages, implementation 2 to 3 pages, evaluation 3 to 4 pages, governance and risk 2 to 3 pages, the requirements revision 1 to 2 pages, and conclusions 1 to 2 pages | THE Report_Skeleton SHALL state beside each section heading the Submission Guide page range for that section: executive summary 1 page, the problem 2 to 3 pages, discovery findings 3 to 4 pages, requirements 2 to 3 pages, architecture and design 3 to 4 pages, implementation 2 to 3 pages, evaluation 3 to 4 pages, governance and risk 2 to 3 pages, the requirements revision 1 to 2 pages, and conclusions 1 to 2 pages. |
+| 35.11 | TODO(user): input | TODO(user): output structure (source wording omitted; see requirements) | TODO(user): acceptance statement (source wording omitted; see requirements) |
+| 36.1 | TODO(user): input | generate a Video_Outline named `video_outline.md` containing these parts in order: the problem, what discovery told you, the system, the demonstration, what the numbers say, governance and risk, and what you would do next | THE System SHALL generate a Video_Outline named `video_outline.md` containing these parts in order: the problem, what discovery told you, the system, the demonstration, what the numbers say, governance and risk, and what you would do next. |
+| 36.2 | TODO(user): input | list under the demonstration part a successful auto-response, an escalation, a Guardrail block, and the unattended Harness run over the full evaluation set, each with the command or ticket identifier to show | THE Video_Outline SHALL list under the demonstration part a successful auto-response, an escalation, a Guardrail block, and the unattended Harness run over the full evaluation set, each with the command or ticket identifier to show. |
+| 36.3 | TODO(user): input | list under the numbers part the business, technical, and governance figures from the Metrics_Report in that order | THE Video_Outline SHALL list under the numbers part the business, technical, and governance figures from the Metrics_Report in that order. |
+| 36.4 | TODO(user): input | list the recording requirements of the submission guide (on-camera introduction and close, audible audio, legible screen, MP4 at 1080p or better, the file name pattern `FirstnameLastname_Capstone_Video.mp4`) as a checklist | THE Video_Outline SHALL list the recording requirements of the submission guide (on-camera introduction and close, audible audio, legible screen, MP4 at 1080p or better, the file name pattern `FirstnameLastname_Capstone_Video.mp4`) as a checklist. |
+| 36.5 | TODO(user): input | leave the spoken wording as `TODO(user)` | THE Video_Outline SHALL leave the spoken wording as `TODO(user)`. |
+| 36.6 | TODO(user): input | state beside each part the Submission Guide minute range for that part: the problem 0 to 2 minutes, what discovery told you 2 to 5 minutes, the system 5 to 7 minutes, the demonstration 7 to 14 minutes, what the numbers say 14 to 17 minutes, governance and risk 17 to 18 minutes, and what you would do next 18 to 20 minutes | THE Video_Outline SHALL state beside each part the Submission Guide minute range for that part: the problem 0 to 2 minutes, what discovery told you 2 to 5 minutes, the system 5 to 7 minutes, the demonstration 7 to 14 minutes, what the numbers say 14 to 17 minutes, governance and risk 17 to 18 minutes, and what you would do next 18 to 20 minutes. |
+| 36.7 | TODO(user): input | state the deliverable-format property of an overall video length of twenty minutes, give or take two minutes | THE Video_Outline SHALL state the deliverable-format property of an overall video length of twenty minutes, give or take two minutes. |
+| 36.8 | TODO(user): input | state the deliverable-format property that at least seven minutes of the video show the System running live on real tickets | THE Video_Outline SHALL state the deliverable-format property that at least seven minutes of the video show the System running live on real tickets. |
+| 36.9 | TODO(user): input | TODO(user): output structure (source wording omitted; see requirements) | TODO(user): acceptance statement (source wording omitted; see requirements) |
+| 37.1 | WHEN the command `python -m evaluation.check_submission --archive <path>` is run | verify that the archive file name matches the pattern `FirstnameLastname_Capstone_Submission.zip` with no spaces, version number, or date | WHEN the command `python -m evaluation.check_submission --archive <path>` is run, THE Archive_Checker SHALL verify that the archive file name matches the pattern `FirstnameLastname_Capstone_Submission.zip` with no spaces, version number, or date. |
+| 37.2 | TODO(user): input | verify that the archive contains exactly the top-level folders `01_Video`, `02_Report`, `03_Workbooks`, and `04_Source_Code` | THE Archive_Checker SHALL verify that the archive contains exactly the top-level folders `01_Video`, `02_Report`, `03_Workbooks`, and `04_Source_Code`. |
+| 37.3 | TODO(user): input | verify that `04_Source_Code` contains the top-level entries listed in Requirement 22 criterion 7 | THE Archive_Checker SHALL verify that `04_Source_Code` contains the top-level entries listed in Requirement 22 criterion 7. |
+| 37.4 | TODO(user): input | verify that the archive contains no `.env` file, no `storage/` content, and no key-like string matching the Secret_Scan patterns | THE Archive_Checker SHALL verify that the archive contains no `.env` file, no `storage/` content, and no key-like string matching the Secret_Scan patterns. |
+| 37.5 | TODO(user): input | verify that `01_Video`, `02_Report`, and `03_Workbooks` each contain at least one file and that the file names follow the patterns `FirstnameLastname_Capstone_Video.mp4`, `FirstnameLastname_Capstone_Report.pdf`, and `FirstnameLastname_Effort_Log.pdf` where those files are present | THE Archive_Checker SHALL verify that `01_Video`, `02_Report`, and `03_Workbooks` each contain at least one file and that the file names follow the patterns `FirstnameLastname_Capstone_Video.mp4`, `FirstnameLastname_Capstone_Report.pdf`, and `FirstnameLastname_Effort_Log.pdf` where those files are present. |
+| 37.6 | TODO(user): input | report each failed check with the check name and the offending path | THE Archive_Checker SHALL report each failed check with the check name and the offending path. |
+| 37.7 | IF any check fails, THEN | exit with a non-zero status, and WHEN all checks pass, THE Archive_Checker SHALL exit with status 0 | IF any check fails, THEN THE Archive_Checker SHALL exit with a non-zero status, and WHEN all checks pass, THE Archive_Checker SHALL exit with status 0. |
+| 37.8 | IF the archive path does not exist or is not a ZIP file, THEN | exit with a non-zero status and a message naming the path | IF the archive path does not exist or is not a ZIP file, THEN THE Archive_Checker SHALL exit with a non-zero status and a message naming the path. |
+| 37.9 | TODO(user): input | include tests of the Archive_Checker with one passing fixture archive and one failing fixture archive for each of the checks in criteria 1 to 4 | THE test suite SHALL include tests of the Archive_Checker with one passing fixture archive and one failing fixture archive for each of the checks in criteria 1 to 4. |
+| 38.1 | TODO(user): input | generate a Final_Checklist named `final_checklist.md` containing one unchecked item for each item in the final checklist of the submission guide | THE System SHALL generate a Final_Checklist named `final_checklist.md` containing one unchecked item for each item in the final checklist of the submission guide. |
+| 38.2 | TODO(user): input | include items for the gate (clean-checkout rehearsal result of Requirement 24), the Secret_Scan result, the Archive_Checker result, the AI-tool-use declaration, the Hidden_Set_Statement, the five completed workbooks, and the effort log | THE Final_Checklist SHALL include items for the gate (clean-checkout rehearsal result of Requirement 24), the Secret_Scan result, the Archive_Checker result, the AI-tool-use declaration, the Hidden_Set_Statement, the five completed workbooks, and the effort log. |
+| 38.3 | TODO(user): input | leave every item unchecked and SHALL NOT mark an item complete on behalf of the user | THE Final_Checklist SHALL leave every item unchecked and SHALL NOT mark an item complete on behalf of the user. |
+| 38.4 | WHERE a check has an automated command | name the command beside the item | WHERE a check has an automated command, THE Final_Checklist SHALL name the command beside the item. |
+| 38.5 | TODO(user): input | list the documents that still contain `TODO(user)` markers, with the count of markers in each file | THE Final_Checklist SHALL list the documents that still contain `TODO(user)` markers, with the count of markers in each file. |
+
+## 2. The prompt register
+
+# Prompt Register
+
+Every prompt file under `prompts/` is listed here with its version identifier
+(`PR-<nn> v<major>.<minor>`). When a prompt file changes, bump its version in the file
+header and in this table.
+
+| file | version | purpose | requirement ids |
+| --- | --- | --- | --- |
+| prompts/build/PR-01_classify.md | PR-01 v1.0 | Classify a ticket into intent, urgency, and confidence | 3.1, 3.2, 3.3, 3.5, 3.7 |
+| prompts/build/PR-03_generate.md | PR-03 v1.0 | Generate a cited answer grounded in retrieved passages | 6.1, 6.2, 6.3, 6.4, 6.6, 6.7, 25.1, 25.3 |
+
+## 3. What makes a prompt worth keeping
+
+| Category | What these prompts do |
+|---|---|
+| Specification prompts | Convert a requirement into a technical specification and a set of acceptance criteria. |
+| Build prompts | The instructions that run inside the system itself: classification, retrieval framing, answer drafting. |
+| Review prompts | Critique your own specifications and code against the requirements they came from. |
+| Evaluation prompts | Judge answer quality, detect unsupported claims, compare against expert answers. |
+
+### Prompt checklist
+
+| Prompt | States the role and the task separately | Inputs are clearly delimited | Output format is specified exactly | Says what to do when the answer is not known | Examples are representative | Forbids what must never happen |
+|---|---|---|---|---|---|---|
+| PR-01 | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check |
+| PR-03 | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check | TODO(user): check |
+
+Injection defence per build prompt: TODO(user): record how each build prompt defends
+
+## 4. Traceability check
+
+| Requirement ID | Specification written? | Prompts covering it | Test case identifier | Gaps |
+|---|---|---|---|---|
+| 1.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 1.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 2.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 3.1 | TODO(user): specification written? | PR-01 | TODO(user): test case identifier |  |
+| 3.2 | TODO(user): specification written? | PR-01 | TODO(user): test case identifier |  |
+| 3.3 | TODO(user): specification written? | PR-01 | TODO(user): test case identifier |  |
+| 3.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 3.5 | TODO(user): specification written? | PR-01 | TODO(user): test case identifier |  |
+| 3.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 3.7 | TODO(user): specification written? | PR-01 | TODO(user): test case identifier |  |
+| 4.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 4.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 5.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 6.1 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.2 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.3 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.4 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 6.6 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.7 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 6.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.10 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.11 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 7.12 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 8.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 9.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 10.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 11.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 12.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 13.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 14.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.10 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 15.11 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.10 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 16.11 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 17.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 17.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 17.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 17.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 17.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 18.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 19.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 20.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 21.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 22.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 23.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 23.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 23.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 23.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 24.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 25.1 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 25.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 25.3 | TODO(user): specification written? | PR-03 | TODO(user): test case identifier |  |
+| 25.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 26.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.10 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 27.11 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 28.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 29.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 30.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 31.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 32.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 33.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 34.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 34.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 34.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 34.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 34.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.10 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 35.11 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 36.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.6 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.7 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.8 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 37.9 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 38.1 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 38.2 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 38.3 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 38.4 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+| 38.5 | TODO(user): specification written? |  | TODO(user): test case identifier | No prompt covers this requirement |
+
+Requirement identifiers with no prompt: 277
+Prompt identifiers with no requirement identifier: 0
+<!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration | THE generator SHALL regenerate a draft only in a region delimited by `<!-- GENERATED:START -->` and `<!-- GENERATED:END -->` markers and SHALL leave text outside the markers unchanged, so that user edits survive regeneration. |
 | 26.7 | TODO(user): input | TODO(user): output structure (source wording omitted; see requirements) | TODO(user): acceptance statement (source wording omitted; see requirements) |
 | 26.8 | TODO(user): input | fail WHEN a generated draft lacks the Draft_Banner | THE test suite SHALL fail WHEN a generated draft lacks the Draft_Banner. |
 | 26.9 | TODO(user): input | fail WHEN a generated draft contains an hour value, a signature, a name, or a date in a field reserved for the user | THE test suite SHALL fail WHEN a generated draft contains an hour value, a signature, a name, or a date in a field reserved for the user. |

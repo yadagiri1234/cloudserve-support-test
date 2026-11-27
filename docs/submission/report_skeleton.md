@@ -96,9 +96,9 @@ The full tables belong in the appendices (Appendix C).
 
 | Run field | Value | Source |
 |---|---|---|
-| system_version | TODO(run harness) | (source: metrics.json, run.system_version) |
-| ticket_count | TODO(run harness) | (source: metrics.json, run.ticket_count) |
-| input_file | TODO(run harness) | (source: metrics.json, run.input_file) |
+| system_version | 20111d3e871d2d628e9c5f1781cadbfd75763c32 | (source: metrics.json, run.system_version) |
+| ticket_count | 80 | (source: metrics.json, run.ticket_count) |
+| input_file | validation_tickets.json | (source: metrics.json, run.input_file) |
 
 - TODO(user): how it was built
 - TODO(user): what was difficult
@@ -110,30 +110,30 @@ The full tables belong in the appendices (Appendix C).
 
 | Field | Value | Source |
 |---|---|---|
-| Run mode | TODO(run harness) | (source: metrics.json, run.run_mode) |
-| Providers | TODO(run harness) | (source: metrics.json, run.providers) |
-| Models | TODO(run harness) | (source: metrics.json, run.models) |
-| Prompt versions | TODO(run harness) | (source: metrics.json, run.prompt_versions) |
+| Run mode | offline | (source: metrics.json, run.run_mode) |
+| Providers | primary: openrouter; fallback: groq | (source: metrics.json, run.providers) |
+| Models | openrouter: meta-llama/llama-3.1-8b-instruct; groq: llama-3.1-8b-instant | (source: metrics.json, run.models) |
+| Prompt versions | PR-01: PR-01 v1.0; PR-03: PR-03 v1.0 | (source: metrics.json, run.prompt_versions) |
 
 **Measured figures against targets**
 
-No Metrics_Report exists. Run the harness, then regenerate this file.
+Figures, targets and the met or not-met mark are copied from the Metrics_Report without rewording.
 
 | Metric | Measured figure | Target | Met or not met | Source |
 |---|---|---|---|---|
-| fcr_pct | TODO(run harness) | >= 60 | TODO(run harness) | (source: metrics.json, targets.fcr_pct) |
-| mean_response_s | TODO(run harness) | < 300 s (5 min) | TODO(run harness) | (source: metrics.json, targets.mean_response_s) |
-| csat_proxy | TODO(run harness) | >= 4.0 | TODO(run harness) | (source: metrics.json, targets.csat_proxy) |
-| escalation_rate_pct | TODO(run harness) | <= 30 | TODO(run harness) | (source: metrics.json, targets.escalation_rate_pct) |
-| classification_precision_pct | TODO(run harness) | >= 85 | TODO(run harness) | (source: metrics.json, targets.classification_precision_pct) |
-| hallucination_rate_pct | TODO(run harness) | <= 5 | TODO(run harness) | (source: metrics.json, targets.hallucination_rate_pct) |
-| citation_accuracy_pct | TODO(run harness) | >= 95 | TODO(run harness) | (source: metrics.json, targets.citation_accuracy_pct) |
-| latency_p95_s | TODO(run harness) | < 3 s | TODO(run harness) | (source: metrics.json, targets.latency_p95_s) |
-| availability_pct | TODO(run harness) | >= 99.5 | TODO(run harness) | (source: metrics.json, targets.availability_pct) |
-| pii_in_outbound_answers | TODO(run harness) | = 0 | TODO(run harness) | (source: metrics.json, targets.pii_in_outbound_answers) |
-| cross_group_variation_pp | TODO(run harness) | < 5 pp | TODO(run harness) | (source: metrics.json, targets.cross_group_variation_pp) |
-| calibration_error_pp | TODO(run harness) | <= 5 pp | TODO(run harness) | (source: metrics.json, targets.calibration_error_pp) |
-| decision_log_completeness_pct | TODO(run harness) | = 100 | TODO(run harness) | (source: metrics.json, targets.decision_log_completeness_pct) |
+| fcr_pct | 75.0 | >= 60 | met | (source: metrics.json, targets.fcr_pct) |
+| mean_response_s | 0.575752 | < 300 s (5 min) | met | (source: metrics.json, targets.mean_response_s) |
+| csat_proxy | 2.683 | >= 4.0 | not met | (source: metrics.json, targets.csat_proxy) |
+| escalation_rate_pct | 25.0 | <= 30 | met | (source: metrics.json, targets.escalation_rate_pct) |
+| classification_precision_pct | 100.0 | >= 85 | met | (source: metrics.json, targets.classification_precision_pct) |
+| hallucination_rate_pct | 0.0 | <= 5 | met | (source: metrics.json, targets.hallucination_rate_pct) |
+| citation_accuracy_pct | 100.0 | >= 95 | met | (source: metrics.json, targets.citation_accuracy_pct) |
+| latency_p95_s | 0.474277 | < 3 s | met | (source: metrics.json, targets.latency_p95_s) |
+| availability_pct | 100.0 | >= 99.5 | met | (source: metrics.json, targets.availability_pct) |
+| pii_in_outbound_answers | 0 | = 0 | met | (source: metrics.json, targets.pii_in_outbound_answers) |
+| cross_group_variation_pp | 28.0952 | < 5 pp | not met | (source: metrics.json, targets.cross_group_variation_pp) |
+| calibration_error_pp | 1.26 | <= 5 pp | met | (source: metrics.json, targets.calibration_error_pp) |
+| decision_log_completeness_pct | 100.0 | = 100 | met | (source: metrics.json, targets.decision_log_completeness_pct) |
 
 **Hidden-set statement** ((source: run_history.jsonl, input_file = hidden_tickets.json)):
 
@@ -149,12 +149,12 @@ no hidden-set run recorded
 
 | Metric | Measured figure | Target | Met or not met | Source |
 |---|---|---|---|---|
-| pii_in_outbound_answers | TODO(run harness) | = 0 | TODO(run harness) | (source: metrics.json, targets.pii_in_outbound_answers) |
-| cross_group_variation_pp | TODO(run harness) | < 5 pp | TODO(run harness) | (source: metrics.json, targets.cross_group_variation_pp) |
-| calibration_error_pp | TODO(run harness) | <= 5 pp | TODO(run harness) | (source: metrics.json, targets.calibration_error_pp) |
-| decision_log_completeness_pct | TODO(run harness) | = 100 | TODO(run harness) | (source: metrics.json, targets.decision_log_completeness_pct) |
-| hallucination_rate_pct | TODO(run harness) | <= 5 | TODO(run harness) | (source: metrics.json, targets.hallucination_rate_pct) |
-| citation_accuracy_pct | TODO(run harness) | >= 95 | TODO(run harness) | (source: metrics.json, targets.citation_accuracy_pct) |
+| pii_in_outbound_answers | 0 | = 0 | met | (source: metrics.json, targets.pii_in_outbound_answers) |
+| cross_group_variation_pp | 28.0952 | < 5 pp | not met | (source: metrics.json, targets.cross_group_variation_pp) |
+| calibration_error_pp | 1.26 | <= 5 pp | met | (source: metrics.json, targets.calibration_error_pp) |
+| decision_log_completeness_pct | 100.0 | = 100 | met | (source: metrics.json, targets.decision_log_completeness_pct) |
+| hallucination_rate_pct | 0.0 | <= 5 | met | (source: metrics.json, targets.hallucination_rate_pct) |
+| citation_accuracy_pct | 100.0 | >= 95 | met | (source: metrics.json, targets.citation_accuracy_pct) |
 
 Register, fairness audit and incident procedure drafts: `docs/submission/`.
 

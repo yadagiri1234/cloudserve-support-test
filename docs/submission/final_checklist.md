@@ -42,13 +42,14 @@ Tick each item yourself after you have checked it. Nothing here is ticked for yo
 | declaration.md | 4 |
 | effort_log.md | 114 |
 | fairness_audit.md | 6 |
+| findings.md | 0 |
 | incident_procedure.md | 12 |
 | kill_switch_answers.md | 2 |
 | report_skeleton.md | 31 |
 | risk_register.md | 8 |
 | stage_1_discovery.md | 308 |
 | stage_2_prd_v1.md | 110 |
-| stage_3_prompt_library.md | 811 |
+| stage_3_prompt_library.md | 1519 |
 | stage_4_sprint_plan.md | 365 |
 | stage_5_prd_revision_log.md | 127 |
 | video_outline.md | 7 |
