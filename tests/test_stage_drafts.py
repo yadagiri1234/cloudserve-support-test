@@ -93,14 +93,16 @@ def traceability_problems(text: str, register_text: str, root: Path) -> list[str
                 if pid not in prompt_ids:
                     problems.append(f"{req}: prompt {pid} not in REGISTER.md")
         for module in [m.strip() for m in modules.split(",") if m.strip() and m.strip().lower() != "none"]:
-            if not (root / module).is_file():
+            if not (root / module).exists():
                 problems.append(f"{req}: source module {module} does not exist")
         for ident in [t.strip() for t in tests.split(",") if t.strip() and t.strip().lower() != "none"]:
             file_part, _, pattern = ident.partition("::")
             test_file = root / file_part
-            if not test_file.is_file():
+            if not test_file.exists():
                 problems.append(f"{req}: test file {file_part} does not exist")
-            elif not pattern or not fnmatch.filter(defined_test_functions(test_file), pattern):
+            elif not pattern:
+                continue  # whole file or directory cited
+            elif not test_file.is_file() or not fnmatch.filter(defined_test_functions(test_file), pattern):
                 problems.append(f"{req}: no test function matches {ident}")
     return problems
 
