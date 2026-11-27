@@ -7,11 +7,14 @@ the ``process_ticket(raw) -> TicketResult`` contract unchanged.
 
 from __future__ import annotations
 
-import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
+from src.ingest import NormalisedTicket, normalise
+
 STUB_REASON = "stub pipeline: all tickets escalate"
+MALFORMED_REASON = "malformed ticket"
+EMPTY_REASON = "empty ticket body"
 
 
 @dataclass
@@ -29,24 +32,36 @@ class TicketResult:
     latency_seconds: float = 0.0
 
 
+def ingest_node(raw: Any) -> NormalisedTicket:
+    """Ingest node: normalise the raw record (never raises)."""
+    return normalise(raw)
+
+
+def _route_stub(ticket: NormalisedTicket) -> tuple[str, str]:
+    """Stub routing (escalate-all) with the design's reasons for malformed/empty tickets.
+
+    Later tasks replace this with ``src.route.route``.
+    """
+    if ticket.is_malformed:
+        reason = MALFORMED_REASON
+    elif ticket.is_empty:
+        reason = EMPTY_REASON
+    else:
+        reason = STUB_REASON
+    return "escalate", f"{reason}; id_was_generated={str(ticket.id_was_generated).lower()}"
+
+
 def process_ticket(raw: Any) -> TicketResult:
     """Process one raw ticket record and return its result. Never raises."""
-    is_malformed = not isinstance(raw, dict)
-    ticket_id = ""
-    if not is_malformed:
-        value = raw.get("ticket_id")
-        if value is not None and str(value).strip():
-            ticket_id = str(value)
-    if not ticket_id:
-        ticket_id = f"GEN-{uuid.uuid4().hex[:12]}"
-    reason = "malformed ticket entry" if is_malformed else STUB_REASON
+    ticket = ingest_node(raw)
+    action, reason = _route_stub(ticket)
     return TicketResult(
-        ticket_id=ticket_id,
-        action="escalate",
+        ticket_id=ticket.ticket_id,
+        action=action,
         intent="unclear_request",
         urgency="low",
         confidence=0.0,
         cited_doc_ids=[],
         reason=reason,
-        is_malformed=is_malformed,
+        is_malformed=ticket.is_malformed,
     )
