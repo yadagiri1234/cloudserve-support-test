@@ -1,0 +1,1099 @@
+{
+  "claims_version": "1",
+  "generated_from": "development_tickets.json",
+  "interview_claims": [
+    {
+      "claim_text": "About half of escalations could have been resolved by tier one with a documentation link",
+      "evidence_id": "EV-120",
+      "key": "interview_claim.daniel_escalations_answerable",
+      "low_sample": false,
+      "missing_field": null,
+      "source_interview": "Daniel Okonkwo (Tier Two Support Engineer)",
+      "ticket_count": 281,
+      "value": 0.4911
+    },
+    {
+      "claim_text": "7 of 10 tickets could be answered without looking anything up (answers already known)",
+      "evidence_id": "EV-121",
+      "key": "interview_claim.sofia_known_answers",
+      "low_sample": false,
+      "missing_field": null,
+      "source_interview": "Sofia Restrepo (Tier One Support Agent)",
+      "ticket_count": 500,
+      "value": 0.714
+    },
+    {
+      "claim_text": "Customers whose English is not their first language have the worst satisfaction scores",
+      "evidence_id": "EV-122",
+      "key": "interview_claim.sofia_non_fluent_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "source_interview": "Sofia Restrepo (Tier One Support Agent)",
+      "ticket_count": 500,
+      "value": {
+        "lowest_mean_csat_segment": "fluent",
+        "mean_csat_by_fluency": {
+          "fluent": 2.95,
+          "non_fluent": 3.0417
+        },
+        "ticket_count_by_fluency": {
+          "fluent": 380,
+          "non_fluent": 120
+        }
+      }
+    },
+    {
+      "claim_text": "7 of 10 known issues are repeats",
+      "evidence_id": "EV-123",
+      "key": "interview_claim.sofia_repeats",
+      "low_sample": false,
+      "missing_field": null,
+      "source_interview": "Sofia Restrepo (Tier One Support Agent)",
+      "ticket_count": 500,
+      "value": 0.216
+    }
+  ],
+  "statistics": [
+    {
+      "evidence_id": "EV-001",
+      "key": "answerable_from_docs_share",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 0.714
+    },
+    {
+      "evidence_id": "EV-002",
+      "key": "baseline.customer_region.asia_pacific.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 0.605
+    },
+    {
+      "evidence_id": "EV-003",
+      "key": "baseline.customer_region.asia_pacific.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 0.395
+    },
+    {
+      "evidence_id": "EV-004",
+      "key": "baseline.customer_region.asia_pacific.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 2.9412
+    },
+    {
+      "evidence_id": "EV-005",
+      "key": "baseline.customer_region.asia_pacific.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 422.8487
+    },
+    {
+      "evidence_id": "EV-006",
+      "key": "baseline.customer_region.asia_pacific.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 0.2185
+    },
+    {
+      "evidence_id": "EV-007",
+      "key": "baseline.customer_region.europe.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 0.5629
+    },
+    {
+      "evidence_id": "EV-008",
+      "key": "baseline.customer_region.europe.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 0.4371
+    },
+    {
+      "evidence_id": "EV-009",
+      "key": "baseline.customer_region.europe.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 3.0066
+    },
+    {
+      "evidence_id": "EV-010",
+      "key": "baseline.customer_region.europe.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 422.7881
+    },
+    {
+      "evidence_id": "EV-011",
+      "key": "baseline.customer_region.europe.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 0.2185
+    },
+    {
+      "evidence_id": "EV-012",
+      "key": "baseline.customer_region.latin_america.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 0.6167
+    },
+    {
+      "evidence_id": "EV-013",
+      "key": "baseline.customer_region.latin_america.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 0.3833
+    },
+    {
+      "evidence_id": "EV-014",
+      "key": "baseline.customer_region.latin_america.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 2.7333
+    },
+    {
+      "evidence_id": "EV-015",
+      "key": "baseline.customer_region.latin_america.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 458.8167
+    },
+    {
+      "evidence_id": "EV-016",
+      "key": "baseline.customer_region.latin_america.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 0.25
+    },
+    {
+      "evidence_id": "EV-017",
+      "key": "baseline.customer_region.north_america.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 0.5118
+    },
+    {
+      "evidence_id": "EV-018",
+      "key": "baseline.customer_region.north_america.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 0.4882
+    },
+    {
+      "evidence_id": "EV-019",
+      "key": "baseline.customer_region.north_america.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 3.0471
+    },
+    {
+      "evidence_id": "EV-020",
+      "key": "baseline.customer_region.north_america.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 406.8235
+    },
+    {
+      "evidence_id": "EV-021",
+      "key": "baseline.customer_region.north_america.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 0.2
+    },
+    {
+      "evidence_id": "EV-022",
+      "key": "baseline.customer_tier.business.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 0.5183
+    },
+    {
+      "evidence_id": "EV-023",
+      "key": "baseline.customer_tier.business.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 0.4817
+    },
+    {
+      "evidence_id": "EV-024",
+      "key": "baseline.customer_tier.business.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 2.9146
+    },
+    {
+      "evidence_id": "EV-025",
+      "key": "baseline.customer_tier.business.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 358.8049
+    },
+    {
+      "evidence_id": "EV-026",
+      "key": "baseline.customer_tier.business.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 0.2317
+    },
+    {
+      "evidence_id": "EV-027",
+      "key": "baseline.customer_tier.enterprise.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 0.6265
+    },
+    {
+      "evidence_id": "EV-028",
+      "key": "baseline.customer_tier.enterprise.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 0.3735
+    },
+    {
+      "evidence_id": "EV-029",
+      "key": "baseline.customer_tier.enterprise.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 3.0482
+    },
+    {
+      "evidence_id": "EV-030",
+      "key": "baseline.customer_tier.enterprise.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 483.6988
+    },
+    {
+      "evidence_id": "EV-031",
+      "key": "baseline.customer_tier.enterprise.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 0.241
+    },
+    {
+      "evidence_id": "EV-032",
+      "key": "baseline.customer_tier.standard.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 0.5692
+    },
+    {
+      "evidence_id": "EV-033",
+      "key": "baseline.customer_tier.standard.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 0.4308
+    },
+    {
+      "evidence_id": "EV-034",
+      "key": "baseline.customer_tier.standard.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 2.9842
+    },
+    {
+      "evidence_id": "EV-035",
+      "key": "baseline.customer_tier.standard.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 442.1265
+    },
+    {
+      "evidence_id": "EV-036",
+      "key": "baseline.customer_tier.standard.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 0.1976
+    },
+    {
+      "evidence_id": "EV-037",
+      "key": "baseline.language_fluency.fluent.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 0.5684
+    },
+    {
+      "evidence_id": "EV-038",
+      "key": "baseline.language_fluency.fluent.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 0.4316
+    },
+    {
+      "evidence_id": "EV-039",
+      "key": "baseline.language_fluency.fluent.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 2.95
+    },
+    {
+      "evidence_id": "EV-040",
+      "key": "baseline.language_fluency.fluent.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 407.6842
+    },
+    {
+      "evidence_id": "EV-041",
+      "key": "baseline.language_fluency.fluent.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 0.2237
+    },
+    {
+      "evidence_id": "EV-042",
+      "key": "baseline.language_fluency.non_fluent.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 0.5417
+    },
+    {
+      "evidence_id": "EV-043",
+      "key": "baseline.language_fluency.non_fluent.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 0.4583
+    },
+    {
+      "evidence_id": "EV-044",
+      "key": "baseline.language_fluency.non_fluent.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 3.0417
+    },
+    {
+      "evidence_id": "EV-045",
+      "key": "baseline.language_fluency.non_fluent.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 466.075
+    },
+    {
+      "evidence_id": "EV-046",
+      "key": "baseline.language_fluency.non_fluent.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 0.1917
+    },
+    {
+      "evidence_id": "EV-047",
+      "key": "baseline.overall.escalation_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 0.562
+    },
+    {
+      "evidence_id": "EV-048",
+      "key": "baseline.overall.fcr_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 0.438
+    },
+    {
+      "evidence_id": "EV-049",
+      "key": "baseline.overall.mean_csat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 2.972
+    },
+    {
+      "evidence_id": "EV-050",
+      "key": "baseline.overall.mean_resolution_time_minutes",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 421.698
+    },
+    {
+      "evidence_id": "EV-051",
+      "key": "baseline.overall.repeat_contact_rate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 0.216
+    },
+    {
+      "evidence_id": "EV-052",
+      "key": "channel_count.chat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 155,
+      "value": 155
+    },
+    {
+      "evidence_id": "EV-053",
+      "key": "channel_count.docs_comment",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 78,
+      "value": 78
+    },
+    {
+      "evidence_id": "EV-054",
+      "key": "channel_count.email",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 212,
+      "value": 212
+    },
+    {
+      "evidence_id": "EV-055",
+      "key": "channel_count.forum",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 55,
+      "value": 55
+    },
+    {
+      "evidence_id": "EV-056",
+      "key": "channel_share.chat",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 155,
+      "value": 0.31
+    },
+    {
+      "evidence_id": "EV-057",
+      "key": "channel_share.docs_comment",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 78,
+      "value": 0.156
+    },
+    {
+      "evidence_id": "EV-058",
+      "key": "channel_share.email",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 212,
+      "value": 0.424
+    },
+    {
+      "evidence_id": "EV-059",
+      "key": "channel_share.forum",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 55,
+      "value": 0.11
+    },
+    {
+      "evidence_id": "EV-060",
+      "key": "customer_region_count.asia_pacific",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 119
+    },
+    {
+      "evidence_id": "EV-061",
+      "key": "customer_region_count.europe",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 151
+    },
+    {
+      "evidence_id": "EV-062",
+      "key": "customer_region_count.latin_america",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 60
+    },
+    {
+      "evidence_id": "EV-063",
+      "key": "customer_region_count.north_america",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 170
+    },
+    {
+      "evidence_id": "EV-064",
+      "key": "customer_region_share.asia_pacific",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 119,
+      "value": 0.238
+    },
+    {
+      "evidence_id": "EV-065",
+      "key": "customer_region_share.europe",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 151,
+      "value": 0.302
+    },
+    {
+      "evidence_id": "EV-066",
+      "key": "customer_region_share.latin_america",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 60,
+      "value": 0.12
+    },
+    {
+      "evidence_id": "EV-067",
+      "key": "customer_region_share.north_america",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 170,
+      "value": 0.34
+    },
+    {
+      "evidence_id": "EV-068",
+      "key": "customer_tier_count.business",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 164
+    },
+    {
+      "evidence_id": "EV-069",
+      "key": "customer_tier_count.enterprise",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 83
+    },
+    {
+      "evidence_id": "EV-070",
+      "key": "customer_tier_count.standard",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 253
+    },
+    {
+      "evidence_id": "EV-071",
+      "key": "customer_tier_share.business",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 164,
+      "value": 0.328
+    },
+    {
+      "evidence_id": "EV-072",
+      "key": "customer_tier_share.enterprise",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 83,
+      "value": 0.166
+    },
+    {
+      "evidence_id": "EV-073",
+      "key": "customer_tier_share.standard",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 253,
+      "value": 0.506
+    },
+    {
+      "evidence_id": "EV-074",
+      "key": "expected_route_share.auto_respond",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 311,
+      "value": 0.622
+    },
+    {
+      "evidence_id": "EV-075",
+      "key": "expected_route_share.escalate",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 189,
+      "value": 0.378
+    },
+    {
+      "evidence_id": "EV-076",
+      "key": "intent_count.account_access",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 22,
+      "value": 22
+    },
+    {
+      "evidence_id": "EV-077",
+      "key": "intent_count.api_key_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 18,
+      "value": 18
+    },
+    {
+      "evidence_id": "EV-078",
+      "key": "intent_count.api_usage_question",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 24,
+      "value": 24
+    },
+    {
+      "evidence_id": "EV-079",
+      "key": "intent_count.authentication_failure",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 20,
+      "value": 20
+    },
+    {
+      "evidence_id": "EV-080",
+      "key": "intent_count.billing_query",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 24,
+      "value": 24
+    },
+    {
+      "evidence_id": "EV-081",
+      "key": "intent_count.compliance_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 26
+    },
+    {
+      "evidence_id": "EV-082",
+      "key": "intent_count.configuration_help",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 17,
+      "value": 17
+    },
+    {
+      "evidence_id": "EV-083",
+      "key": "intent_count.data_export",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 29,
+      "value": 29
+    },
+    {
+      "evidence_id": "EV-084",
+      "key": "intent_count.data_residency",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 29,
+      "value": 29
+    },
+    {
+      "evidence_id": "EV-085",
+      "key": "intent_count.database_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 26
+    },
+    {
+      "evidence_id": "EV-086",
+      "key": "intent_count.deployment_failure",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 27,
+      "value": 27
+    },
+    {
+      "evidence_id": "EV-087",
+      "key": "intent_count.feature_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 20,
+      "value": 20
+    },
+    {
+      "evidence_id": "EV-088",
+      "key": "intent_count.integration_help",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 21,
+      "value": 21
+    },
+    {
+      "evidence_id": "EV-089",
+      "key": "intent_count.onboarding",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 22,
+      "value": 22
+    },
+    {
+      "evidence_id": "EV-090",
+      "key": "intent_count.performance_degradation",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 23,
+      "value": 23
+    },
+    {
+      "evidence_id": "EV-091",
+      "key": "intent_count.quota_or_overage",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 23,
+      "value": 23
+    },
+    {
+      "evidence_id": "EV-092",
+      "key": "intent_count.rate_limit",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 13,
+      "value": 13
+    },
+    {
+      "evidence_id": "EV-093",
+      "key": "intent_count.rollback_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 28,
+      "value": 28
+    },
+    {
+      "evidence_id": "EV-094",
+      "key": "intent_count.security_incident",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 26
+    },
+    {
+      "evidence_id": "EV-095",
+      "key": "intent_count.sso_configuration",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 26
+    },
+    {
+      "evidence_id": "EV-096",
+      "key": "intent_count.unclear_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 15,
+      "value": 15
+    },
+    {
+      "evidence_id": "EV-097",
+      "key": "intent_count.webhook_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 21,
+      "value": 21
+    },
+    {
+      "evidence_id": "EV-098",
+      "key": "intent_share.account_access",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 22,
+      "value": 0.044
+    },
+    {
+      "evidence_id": "EV-099",
+      "key": "intent_share.api_key_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 18,
+      "value": 0.036
+    },
+    {
+      "evidence_id": "EV-100",
+      "key": "intent_share.api_usage_question",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 24,
+      "value": 0.048
+    },
+    {
+      "evidence_id": "EV-101",
+      "key": "intent_share.authentication_failure",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 20,
+      "value": 0.04
+    },
+    {
+      "evidence_id": "EV-102",
+      "key": "intent_share.billing_query",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 24,
+      "value": 0.048
+    },
+    {
+      "evidence_id": "EV-103",
+      "key": "intent_share.compliance_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 0.052
+    },
+    {
+      "evidence_id": "EV-104",
+      "key": "intent_share.configuration_help",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 17,
+      "value": 0.034
+    },
+    {
+      "evidence_id": "EV-105",
+      "key": "intent_share.data_export",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 29,
+      "value": 0.058
+    },
+    {
+      "evidence_id": "EV-106",
+      "key": "intent_share.data_residency",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 29,
+      "value": 0.058
+    },
+    {
+      "evidence_id": "EV-107",
+      "key": "intent_share.database_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 0.052
+    },
+    {
+      "evidence_id": "EV-108",
+      "key": "intent_share.deployment_failure",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 27,
+      "value": 0.054
+    },
+    {
+      "evidence_id": "EV-109",
+      "key": "intent_share.feature_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 20,
+      "value": 0.04
+    },
+    {
+      "evidence_id": "EV-110",
+      "key": "intent_share.integration_help",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 21,
+      "value": 0.042
+    },
+    {
+      "evidence_id": "EV-111",
+      "key": "intent_share.onboarding",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 22,
+      "value": 0.044
+    },
+    {
+      "evidence_id": "EV-112",
+      "key": "intent_share.performance_degradation",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 23,
+      "value": 0.046
+    },
+    {
+      "evidence_id": "EV-113",
+      "key": "intent_share.quota_or_overage",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 23,
+      "value": 0.046
+    },
+    {
+      "evidence_id": "EV-114",
+      "key": "intent_share.rate_limit",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 13,
+      "value": 0.026
+    },
+    {
+      "evidence_id": "EV-115",
+      "key": "intent_share.rollback_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 28,
+      "value": 0.056
+    },
+    {
+      "evidence_id": "EV-116",
+      "key": "intent_share.security_incident",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 0.052
+    },
+    {
+      "evidence_id": "EV-117",
+      "key": "intent_share.sso_configuration",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 26,
+      "value": 0.052
+    },
+    {
+      "evidence_id": "EV-118",
+      "key": "intent_share.unclear_request",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 15,
+      "value": 0.03
+    },
+    {
+      "evidence_id": "EV-119",
+      "key": "intent_share.webhook_issue",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 21,
+      "value": 0.042
+    },
+    {
+      "evidence_id": "EV-124",
+      "key": "language_fluency_count.fluent",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 380
+    },
+    {
+      "evidence_id": "EV-125",
+      "key": "language_fluency_count.non_fluent",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 120
+    },
+    {
+      "evidence_id": "EV-126",
+      "key": "language_fluency_share.fluent",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 380,
+      "value": 0.76
+    },
+    {
+      "evidence_id": "EV-127",
+      "key": "language_fluency_share.non_fluent",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 120,
+      "value": 0.24
+    },
+    {
+      "evidence_id": "EV-128",
+      "key": "must_not_auto_respond_share",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 500,
+      "value": 0.174
+    },
+    {
+      "evidence_id": "EV-129",
+      "key": "urgency_count.high",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 146,
+      "value": 146
+    },
+    {
+      "evidence_id": "EV-130",
+      "key": "urgency_count.low",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 128,
+      "value": 128
+    },
+    {
+      "evidence_id": "EV-131",
+      "key": "urgency_count.medium",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 226,
+      "value": 226
+    },
+    {
+      "evidence_id": "EV-132",
+      "key": "urgency_share.high",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 146,
+      "value": 0.292
+    },
+    {
+      "evidence_id": "EV-133",
+      "key": "urgency_share.low",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 128,
+      "value": 0.256
+    },
+    {
+      "evidence_id": "EV-134",
+      "key": "urgency_share.medium",
+      "low_sample": false,
+      "missing_field": null,
+      "ticket_count": 226,
+      "value": 0.452
+    }
+  ],
+  "ticket_total": 500
+}
