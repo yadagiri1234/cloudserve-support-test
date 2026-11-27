@@ -119,8 +119,12 @@ def _activate(ctx: Context) -> None:
 def _resolve(argv: list[str], ctx: Context) -> list[str]:
     if argv[0] in ("python", "python3", "py"):
         if not ctx.active:
-            argv = [sys.executable, *argv[1:]]  # interpreter that runs the script
-        return argv
+            return [sys.executable, *argv[1:]]  # interpreter that runs the script
+        # Resolve against the activated PATH explicitly: on Windows, CreateProcess searches the
+        # parent's directory and PATH, not env["PATH"], so a bare "python" would not be the venv's.
+        venv_python = _venv_bin(ctx.venv) / ("python.exe" if IS_WINDOWS else "python")
+        found = str(venv_python) if venv_python.exists() else shutil.which(argv[0], path=ctx.env["PATH"])
+        return [found or argv[0], *argv[1:]]
     found = shutil.which(argv[0], path=ctx.env["PATH"])
     return [found or argv[0], *argv[1:]]
 
@@ -247,7 +251,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="list the steps without executing or logging")
     ap.add_argument("--log", default=None, help=f"rehearsal log path (default {DEFAULT_LOG})")
     ap.add_argument("--timeout", type=int, default=900, help="per-command timeout in seconds")
-    ap.add_argument("--install-timeout", type=int, default=1800, help="timeout for pip install, seconds")
+    ap.add_argument("--install-timeout", type=int, default=5400,
+                    help="timeout for pip install, seconds (torch on Windows can take over an hour)")
     ap.add_argument("--api-timeout", type=int, default=180, help="seconds to wait for /health")
     ap.add_argument("--skip-install", action="store_true",
                     help="local sanity only: skip pip install and reuse the source repo .venv site-packages")
