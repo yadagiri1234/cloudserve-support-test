@@ -1,4 +1,4 @@
-"""Evaluation harness.
+﻿"""Evaluation harness.
 
 Usage: ``python -m evaluation.harness --input <path> --output <dir>``
 
@@ -23,6 +23,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from src.logging_store import DecisionLog  # noqa: E402
 from src.pipeline import TicketResult, process_ticket  # noqa: E402
 
 CSV_COLUMNS = ["ticket_id", "action", "intent", "urgency", "confidence", "cited_doc_ids", "latency"]
@@ -90,10 +91,10 @@ class _MalformedLine:
         self.line_no = line_no
 
 
-def _safe_process(raw: Any) -> TicketResult:
+def _safe_process(raw: Any, decision_log: DecisionLog | None = None) -> TicketResult:
     start = time.perf_counter()
     try:
-        result = process_ticket(None if isinstance(raw, _MalformedLine) else raw)
+        result = process_ticket(None if isinstance(raw, _MalformedLine) else raw, decision_log)
     except Exception as exc:  # defensive: the pipeline should never raise
         ticket_id = raw.get("ticket_id") if isinstance(raw, dict) else None
         result = TicketResult(
@@ -162,8 +163,12 @@ def _render_markdown(metrics: dict) -> str:
     )
 
 
-def run(input_path: Path, output_dir: Path) -> int:
+def run(input_path: Path, output_dir: Path, decision_log_path: Path | None = None) -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
+    # Fresh Decision_Log per run (default: decisions.db in the output directory).
+    log_path = decision_log_path or (output_dir / "decisions.db")
+    log_path.unlink(missing_ok=True)
+    decision_log = DecisionLog(log_path)
 
     results: list[TicketResult] = []
     malformed = 0
@@ -173,7 +178,7 @@ def run(input_path: Path, output_dir: Path) -> int:
             writer = csv.writer(handle)
             writer.writerow(CSV_COLUMNS)
             for raw in iter_tickets(input_path):
-                result = _safe_process(raw)
+                result = _safe_process(raw, decision_log)
                 if result.is_malformed or isinstance(raw, _MalformedLine):
                     malformed += 1
                 results.append(result)
@@ -204,8 +209,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.harness")
     parser.add_argument("--input", required=True, help="path to a ticket file (JSON or JSON Lines)")
     parser.add_argument("--output", required=True, help="output directory (created if missing)")
+    parser.add_argument("--decision-log", default=None,
+                        help="Decision_Log SQLite path (default: <output>/decisions.db, recreated each run)")
     args = parser.parse_args(argv)
-    return run(Path(args.input), Path(args.output))
+    log_path = Path(args.decision_log) if args.decision_log else None
+    return run(Path(args.input), Path(args.output), log_path)
 
 
 if __name__ == "__main__":
