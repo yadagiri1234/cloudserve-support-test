@@ -1,0 +1,37 @@
+﻿# CloudServe Support Triage - runtime and test dependencies.
+# Pins resolve together under `pip install -r requirements.txt` on Python 3.10+.
+# (The original pack pins, e.g. chromadb==0.3.21 with langchain 0.1.0 and openai 1.0.0, conflicted.)
+
+# Pipeline orchestration and text splitting
+langgraph==1.0.10
+langchain-text-splitters==1.0.0
+
+# Retrieval
+chromadb==1.0.21
+sentence-transformers==5.1.0
+
+# Data processing
+numpy==2.2.6
+pandas==2.3.2
+scikit-learn==1.7.2
+
+# Web service and metrics
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7
+python-multipart==0.0.20
+prometheus-client==0.22.1
+
+# HTTP clients (LLM providers: OpenRouter, Groq; plain HTTPS calls)
+httpx==0.28.1
+requests==2.32.5
+
+# Configuration and utilities
+python-dotenv==1.1.1
+PyYAML==6.0.2
+tqdm==4.67.1
+
+# Testing
+pytest==8.4.2
+pytest-cov==7.0.0
+hypothesis==6.138.14

@@ -1,0 +1,24 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Runtime state
+storage/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Evaluation outputs (only the append-only run history is tracked)
+evaluation/results/*
+!evaluation/results/.gitkeep
+!evaluation/results/run_history.jsonl
+evaluation/output/

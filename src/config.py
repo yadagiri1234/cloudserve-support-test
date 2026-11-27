@@ -1,0 +1,132 @@
+"""Central configuration for the CloudServe Support Triage System.
+
+All settings come from environment variables with defaults, so a run works with no
+``.env`` file present. A ``.env`` file in the repository root is loaded only when it
+exists. Relative paths are resolved against the repository root, so the system works
+from any clone directory.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+from pathlib import Path
+
+# --- Repository root and fixed locations ------------------------------------------------
+
+REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv_if_present() -> None:
+    """Load ``<repo>/.env`` into the environment only when the file exists."""
+    env_file = REPO_ROOT / ".env"
+    if not env_file.is_file():
+        return
+    try:
+        from dotenv import load_dotenv
+    except ImportError:  # python-dotenv is optional at runtime
+        return
+    load_dotenv(env_file, override=False)
+
+
+_load_dotenv_if_present()
+
+
+# --- Helpers ----------------------------------------------------------------------------
+
+
+def _env_str(name: str, default: str) -> str:
+    value = os.environ.get(name)
+    if value is None or value.strip() == "":
+        return default
+    return value.strip()
+
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        value = float(os.environ.get(name, "").strip())
+    except ValueError:
+        return default
+    return value if math.isfinite(value) else default
+
+
+def _env_int(name: str, default: int, minimum: int = 0) -> int:
+    try:
+        value = int(os.environ.get(name, "").strip())
+    except ValueError:
+        return default
+    return value if value >= minimum else default
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.environ.get(name)
+    if value is None or value.strip() == "":
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def resolve_path(value: str | os.PathLike[str]) -> Path:
+    """Resolve ``value`` against the repository root unless it is already absolute."""
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else (REPO_ROOT / path).resolve()
+
+
+def _env_path(name: str, default: Path | str) -> Path:
+    return resolve_path(_env_str(name, str(default)))
+
+
+# --- Disclosure constants (Requirement 25) -----------------------------------------------
+
+AUTOMATED_LABEL: str = "This reply was generated automatically."
+HUMAN_AGENT_ROUTE: str = (
+    "To reach a human support agent, reply with the word \"human\" "
+    "or contact CloudServe Support through your account's support portal."
+)
+AUTOMATED_DRAFT_BANNER: str = "AUTOMATED DRAFT - review before sending"
+
+# --- Paths ------------------------------------------------------------------------------
+
+DATA_DIR: Path = _env_path("DATA_DIR", "data")
+CORPUS_PATH: Path = _env_path("CORPUS_PATH", DATA_DIR / "documentation.json")
+PROMPTS_DIR: Path = _env_path("PROMPTS_DIR", "prompts")
+STORAGE_DIR: Path = _env_path("STORAGE_DIR", "storage")
+DECISIONS_DB_PATH: Path = _env_path("DECISIONS_DB_PATH", STORAGE_DIR / "decisions.db")
+CHROMA_PATH: Path = _env_path("CHROMA_PATH", STORAGE_DIR / "chroma")
+KILL_SWITCH_PATH: Path = _env_path("KILL_SWITCH_PATH", STORAGE_DIR / "kill_switch.flag")
+KILL_SWITCH_AUDIT_PATH: Path = _env_path(
+    "KILL_SWITCH_AUDIT_PATH", STORAGE_DIR / "kill_switch_audit.log"
+)
+RUN_HISTORY_PATH: Path = _env_path(
+    "RUN_HISTORY_PATH", REPO_ROOT / "evaluation" / "results" / "run_history.jsonl"
+)
+
+# --- LLM providers ----------------------------------------------------------------------
+
+LLM_PROVIDER: str = _env_str("LLM_PROVIDER", "openrouter").lower()
+LLM_FALLBACK_PROVIDER: str = _env_str("LLM_FALLBACK_PROVIDER", "groq").lower()
+OPENROUTER_API_KEY: str = _env_str("OPENROUTER_API_KEY", "")
+GROQ_API_KEY: str = _env_str("GROQ_API_KEY", "")
+MODEL_NAME: str = _env_str("MODEL_NAME", "meta-llama/llama-3.1-8b-instruct")
+FALLBACK_MODEL_NAME: str = _env_str("FALLBACK_MODEL_NAME", "llama-3.1-8b-instant")
+LLM_TIMEOUT_SECONDS: float = _env_float("LLM_TIMEOUT_SECONDS", 20.0)
+LLM_MAX_RETRIES: int = _env_int("LLM_MAX_RETRIES", 3)
+ENABLE_RESPONSE_CACHE: bool = _env_bool("ENABLE_RESPONSE_CACHE", True)
+
+# --- Retrieval and routing --------------------------------------------------------------
+
+EMBEDDING_MODEL: str = _env_str("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+CONFIDENCE_THRESHOLD: float = _env_float("CONFIDENCE_THRESHOLD", 0.80)
+RETRIEVAL_TOP_K: int = _env_int("RETRIEVAL_TOP_K", 5, minimum=1)
+
+# --- Admin and service ------------------------------------------------------------------
+
+ADMIN_TOKEN: str = _env_str("ADMIN_TOKEN", "")
+API_HOST: str = _env_str("API_HOST", "127.0.0.1")
+API_PORT: int = _env_int("API_PORT", 8000, minimum=1)
+LOG_LEVEL: str = _env_str("LOG_LEVEL", "INFO").upper()
+
+
+def ensure_storage_dir() -> Path:
+    """Create the storage directory on first use and return it."""
+    STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    return STORAGE_DIR
