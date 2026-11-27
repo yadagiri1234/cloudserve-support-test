@@ -1,0 +1,21 @@
+<!-- DRAFT: AI-generated. Review and edit before use. -->
+> **Draft notice.** This file was generated from measured evidence. Review every section before submitting.
+
+<!-- GENERATED:START -->
+# Risk Register
+
+Risks R-01 to R-08 of the Governance Framework. Each mitigation names a control that this generator found in the code or the Prompt_Register.
+
+| ID | Risk | Likelihood | Impact | Mitigation in the system | Owner |
+|---|---|---|---|---|---|
+| R-01 | The system answers confidently and incorrectly | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `confidence_floor_guardrail`: confidence-floor Guardrail `check_confidence_floor` in `src/guardrails.py`, plus the grounding Guardrail `check_grounding` that blocks unsupported claims; `routing_threshold`: Routing_Threshold `CONFIDENCE_THRESHOLD` in `src/config.py`, applied by `route()` in `src/route.py` (rule 5 escalates below it; rule 4 escalates a missing confidence) (Requirement 7.8, 5.4) | TODO(user): owner |
+| R-02 | Private data appears in an outbound response | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `pii_guardrail`: PII detection `detect_pii` in `src/pii.py` and the PII Guardrail `check_pii` in `src/guardrails.py`, which blocks and escalates (Requirement 7.4) | TODO(user): owner |
+| R-03 | A customer's input is treated as an instruction | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `instruction_integrity_guardrail`: instruction-integrity Guardrail `check_instruction_integrity` in `src/guardrails.py`, plus the fenced `<customer_ticket>` data block in `src/generate.py`, `src/classify.py` and prompts PR-01 and PR-03 of `prompts/REGISTER.md` (Requirement 7.6) | TODO(user): owner |
+| R-04 | Some customer groups receive worse answers | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `fairness_reporting`: group fairness reporting `build_fairness` in `evaluation/report.py` (tier, region and language fluency, flagged at 5 percentage points) (Requirement 19) | TODO(user): owner |
+| R-05 | The documentation the system relies on goes stale | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `retrieval_empty_result_escalation`: Corpus retrieval `Retriever` in `src/retrieve.py` with a minimum relevance score (`min_score_for` in `src/pipeline.py`), and the escalation in `route()` when no passage is retrieved (Requirement 4.4, 4.5) | TODO(user): owner |
+| R-06 | The model provider becomes unavailable | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `provider_fallback_offline_mode`: provider fallback (`fallback_provider`) and Offline_Mode (`OfflineModeError`, `_refresh_mode`) in `src/llm_providers.py`, with the `offline_mode_active` gauge (Requirement 9.4, 9.5, 10) | TODO(user): owner |
+| R-07 | Latency degrades under load | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `latency_histogram_metrics`: `ticket_processing_seconds` latency histogram (`LATENCY` in `src/metrics.py`), observed per ticket in `src/pipeline.py` and exposed on `GET /metrics` (Requirement 14.3) | TODO(user): owner |
+| R-08 | Costs rise unexpectedly with volume | SUGGESTION - user to confirm or replace: likelihood (low, medium or high) | SUGGESTION - user to confirm or replace: impact (low, medium or high) | `response_cache`: response cache (`ENABLE_RESPONSE_CACHE` in `src/config.py`, `_cache` in `src/llm_providers.py`), which avoids repeat provider calls and cost; `llm_max_retries`: provider retry limit `LLM_MAX_RETRIES` in `src/config.py`, enforced by `max_retries` in `src/llm_providers.py` (Requirement 9.6, 9.7) | TODO(user): owner |
+
+Likelihood and impact are labelled suggestions. Owners are yours to name.
+<!-- GENERATED:END -->
