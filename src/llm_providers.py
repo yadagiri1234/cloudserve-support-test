@@ -111,7 +111,11 @@ class LLMClient:
 
     def api_key(self, provider: str) -> str:
         env_name = PROVIDER_KEY_ENV.get(provider)
-        return os.environ.get(env_name, "").strip() if env_name else ""
+        if not env_name:
+            return ""
+        value = os.environ.get(env_name, "").strip()
+        # Empty or template placeholder (your-...-here) counts as no key configured.
+        return "" if config.is_placeholder_key(value) else value
 
     def model_for(self, provider: str) -> str:
         return self.models.get(provider, config.MODEL_NAME)
@@ -124,7 +128,7 @@ class LLMClient:
         offline = not (self._usable(self.provider) or self._usable(self.fallback_provider))
         if offline:
             cause = (
-                f"no API key configured for providers '{self.provider}' "
+                f"no usable API key (missing, empty or placeholder value) for providers '{self.provider}' "
                 f"({PROVIDER_KEY_ENV.get(self.provider, 'unknown provider')}) or "
                 f"'{self.fallback_provider}' "
                 f"({PROVIDER_KEY_ENV.get(self.fallback_provider, 'unknown provider')})"
@@ -271,6 +275,9 @@ class LLMClient:
                     self._sleep(self._backoff_delay(attempt, response))
                     attempt += 1
                     continue
+                if status in (401, 403):
+                    # Authentication failure: retrying cannot help; fail over immediately.
+                    raise _ProviderCallError(f"authentication rejected (HTTP {status})")
                 if status >= 500:
                     raise _ProviderCallError(f"server error (HTTP {status})")
                 if status >= 400:

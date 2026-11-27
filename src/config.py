@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import os
+import re
 from pathlib import Path
 
 # --- Repository root and fixed locations ------------------------------------------------
@@ -33,6 +34,15 @@ _load_dotenv_if_present()
 
 
 # --- Helpers ----------------------------------------------------------------------------
+
+
+_PLACEHOLDER_KEY_RE = re.compile(r"^your[-_].*[-_]here$", re.IGNORECASE)
+
+
+def is_placeholder_key(value: str | None) -> bool:
+    """True for an empty value or a template placeholder such as ``your-key-here``."""
+    stripped = (value or "").strip()
+    return stripped == "" or bool(_PLACEHOLDER_KEY_RE.match(stripped))
 
 
 def _env_str(name: str, default: str) -> str:
