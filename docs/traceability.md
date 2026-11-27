@@ -28,7 +28,7 @@ Test names refer to `tests/test_acceptance.py` (created by task 13.4). Each `tes
 | A11 | No crash on missing retrieval hit, provider timeout, outage, rate limiting or malformed input | 9, 10, 11, 12 | `src/llm_providers.py`, `src/classify.py`, `src/retrieve.py`, `src/kill_switch.py`, `src/pipeline.py`, `src/ingest.py` | `tests/test_acceptance.py::test_a11_*` |
 | A12 | Single documented test command that passes | 18 | `tests/`, `.github/workflows/ci.yml`, `scripts/repo_scan.py`, `README.md` | `tests/test_acceptance.py::test_a12_*` |
 
-The one-row-per-requirement coverage table for Requirements 1 to 38 is added by task 25.6.
+The one-row-per-requirement coverage table for Requirements 1 to 38 is in section 6.
 
 ## 3. Requirement identifiers used in code
 
@@ -97,3 +97,48 @@ The documentation track generates drafts under `docs/submission/` from real data
 | FR-38 | 38 | Final submission checklist | `evaluation/drafts/final_checklist.py` | `tests/test_stage_drafts.py` |
 
 `tests/test_traceability.py` is planned in task 25.7 and will check the Requirements 1 to 38 coverage table of task 25.6. The other test files above exist. Which test file covers a given draft is confirmed by tasks 25.4 to 25.7.
+
+## 6. Coverage table (Requirements 1-38)
+
+One row per requirement. `Task` lists the main implementing tasks of `tasks.md` in the spec directory `.kiro/specs/cloudserve-support-triage-system/`, taken from the `_Requirements:_` tags. `Design component` uses the component names of `design.md`. `Source module` comes from `REQUIREMENT_SOURCE_MODULES` in `evaluation/drafts/governance.py`. `Test` names an existing test that exercises the requirement. `tests/test_traceability.py` (task 25.7) checks this table.
+
+| Requirement | Design component | Task | Source module | Test |
+| --- | --- | --- | --- | --- |
+| 1 | Configuration and setup (components 13, 16) | 1.1, 13.2, 13.5 | requirements.txt + src/config.py | tests/test_acceptance.py::test_a1_harness_runs_on_tiny_fixture |
+| 2 | 1. Ingest | 2.1, 2.2 | src/ingest.py | tests/test_acceptance.py::test_a2_four_channels_normalise_to_one_representation |
+| 3 | 2. Classifier | 5.8, 5.12, 5.19 | src/classify.py | tests/test_acceptance.py::test_a3_classification_has_intent_urgency_and_bounded_confidence |
+| 4 | 3. Retriever | 3.1, 3.2, 5.14 | src/retrieve.py | tests/test_acceptance.py::test_a4_retrieval_passages_resolve_to_corpus |
+| 5 | 4. Router | 5.12, 5.14, 9.9 | src/route.py | tests/test_acceptance.py::test_a5_routing_is_deterministic |
+| 6 | 5. Generator | 7.1, 7.13 | src/generate.py | tests/test_acceptance.py::test_a6_citations_resolve_to_retrieved_passages |
+| 7 | 6. Validator / Guardrails | 7.5, 7.13 | src/guardrails.py | tests/test_acceptance.py::test_a7_guardrail_blocks_engineered_answer |
+| 8 | 7. Decision log | 5.1, 5.19, 9.3 | src/logging_store.py | tests/test_acceptance.py::test_a8_decision_log_reconciles_with_tickets |
+| 9 | 8. LLM provider layer | 5.4, 7.13 | src/llm_providers.py | tests/test_acceptance.py::test_a11_no_key_runs_offline_and_continues |
+| 10 | 2. Classifier; 5. Generator (offline paths) | 3.1, 5.4, 5.8 | src/classify.py + src/generate.py | tests/test_acceptance.py::test_a11_no_key_runs_offline_and_continues |
+| 11 | 12. LangGraph pipeline | 1.3, 5.19, 9.3 | src/pipeline.py | tests/test_acceptance.py::test_a11_malformed_input_escalates_without_crash |
+| 12 | 9. Kill switch | 5.13, 5.14, 7.13 | src/kill_switch.py | tests/test_acceptance.py::test_a11_empty_retrieval_escalates |
+| 13 | 10. FastAPI service | 11.2 | src/api.py | tests/test_readme.py::test_rehearse_steps_in_order_with_expected_result |
+| 14 | 11. Metrics | 5.4, 11.1, 11.2 | src/metrics.py + grafana/dashboard.json | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
+| 15 | 13. Evaluation harness and run history | 1.3, 5.12, 9.1 | evaluation/harness.py | tests/test_acceptance.py::test_a9_unattended_run_over_fixture_has_no_skipped_tickets |
+| 16 | 13. Evaluation harness and run history | 9.1, 9.2, 9.3 | evaluation/metrics_calc.py | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
+| 17 | Prompt register and loader (components 2, 5) | 1.2, 5.1 | src/prompts.py | tests/test_stage_drafts.py::test_library_links_only_existing_prompt_files |
+| 18 | CI workflow and test layout (components 14, 16) | 13.1, 13.4, 13.5 | .github/workflows/ci.yml | tests/test_acceptance.py::test_a12_documented_test_command_exists_in_readme |
+| 19 | 17. Fairness and tier reporting | 5.14, 7.5, 9.2 | evaluation/report.py | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
+| 20 | 25. Traceability completeness checker | 13.3, 13.4, 25.3 | evaluation/drafts/traceability_check.py | tests/test_coverage.py::test_each_acceptance_criterion_maps_to_an_existing_test |
+| 21 | 13. Evaluation harness and run history | 9.3, 9.11 | evaluation/run_history.py | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
+| 22 | 14. Repository scanner | 1.1, 13.1, 13.6 | scripts/repo_scan.py | tests/test_repo_hygiene.py::test_no_secrets_in_tracked_files |
+| 23 | 15. Attribution | 13.2, 13.10, 13.11 | docs/ATTRIBUTION.md | tests/test_attribution.py::test_attribution_file_has_content |
+| 24 | 16. README and clean-checkout rehearsal | 13.2, 13.5, 13.13 | scripts/rehearse_clean_checkout.py | tests/test_readme.py::test_rehearse_steps_in_order_with_expected_result |
+| 25 | 5. Generator; 6. Validator / Guardrails | 1.1, 5.14, 7.1 | src/generate.py + src/guardrails.py | tests/test_acceptance.py::test_a7_pipeline_escalates_when_guardrail_blocks |
+| 26 | 18. Draft conventions module | 15.1, 16.6, 18.1 | evaluation/drafts/common.py | tests/test_draft_conventions.py::test_every_generated_draft_starts_with_banner |
+| 27 | 19. Discovery analysis script | 16.1, 25.2 | evaluation/discovery_analysis.py | tests/test_stage_drafts.py::test_findings_define_evidence_ids |
+| 28 | 20. Stage draft generators | 16.6, 18.3, 25.2 | evaluation/drafts/stage1.py | tests/test_stage_drafts.py::test_stage1_cites_only_known_evidence_ids |
+| 29 | 20. Stage draft generators | 18.1, 18.3, 25.2 | evaluation/drafts/stage2_prd.py | tests/test_stage_drafts.py::test_prd_cites_only_known_evidence_ids |
+| 30 | 20. Stage draft generators | 18.2, 18.3, 25.2 | evaluation/drafts/stage3_prompts.py | tests/test_stage_drafts.py::test_library_links_only_existing_prompt_files |
+| 31 | 20. Stage draft generators | 19.1, 25.1, 25.2 | evaluation/drafts/stage4_sprint.py | tests/test_draft_conventions.py::test_generated_drafts_have_no_schedule_content |
+| 32 | 20. Stage draft generators | 19.2, 25.2 | evaluation/drafts/stage5_revision_log.py | tests/test_draft_conventions.py::test_every_generator_produced_a_draft |
+| 33 | 21. Governance draft generators | 21.1, 21.5, 25.1 | evaluation/drafts/governance.py | tests/test_governance_drafts.py::test_generate_risk_register_succeeds_on_real_repository |
+| 34 | 22. Effort log generator | 21.2, 25.1, 25.2 | evaluation/drafts/effort_log.py | tests/test_draft_conventions.py::test_generated_drafts_hold_only_blank_todo_or_suggestion_values |
+| 35 | 23. Report skeleton and video outline generators | 21.3, 23.1, 25.1 | evaluation/drafts/report_skeleton.py | tests/test_draft_conventions.py::test_generated_format_figures_are_labelled |
+| 36 | 23. Report skeleton and video outline generators | 21.4, 23.1, 25.2 | evaluation/drafts/video_outline.py | tests/test_draft_conventions.py::test_generated_format_figures_are_labelled |
+| 37 | 24. Archive checker and final checklist | 22.1, 22.2 | evaluation/check_submission.py | tests/test_check_submission.py::test_passing_archive_exits_zero |
+| 38 | 24. Archive checker and final checklist | 22.6, 25.1, 25.2 | evaluation/drafts/final_checklist.py | tests/test_draft_conventions.py::test_every_generator_produced_a_draft |
