@@ -68,7 +68,11 @@ def write_marked_region(existing_text: str | None, generated_body: str) -> str:
     - Otherwise: ``existing_text`` is returned unchanged (callers use
       ``write_draft`` or ``has_markers`` to warn naming the file).
     """
-    body = generated_body.strip("\n")
+    # Requirement or task text can quote the marker strings; escape them so the
+    # body never closes or reopens the region (keeps regeneration idempotent).
+    body = (generated_body.strip("\n")
+            .replace(GENERATED_START, GENERATED_START.replace("<", "&lt;", 1))
+            .replace(GENERATED_END, GENERATED_END.replace("<", "&lt;", 1)))
     if existing_text is None:
         return render_with_banner(f"{GENERATED_START}\n{body}\n{GENERATED_END}\n")
     if not _has_both_markers(existing_text):
