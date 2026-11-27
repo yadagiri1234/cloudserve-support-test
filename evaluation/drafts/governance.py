@@ -35,6 +35,49 @@ OUTPUT_FILES = {
 NO_REPORT = "TODO(run harness)"
 METRICS_NAME = "metrics.json"
 
+# requirement id (1-38) -> primary source module(s), repo-relative, joined by " + ".
+# Used by evaluation/drafts/traceability_check.py (Requirements 20.5-20.7).
+REQUIREMENT_SOURCE_MODULES: dict[int, str] = {
+    1: "requirements.txt + src/config.py",
+    2: "src/ingest.py",
+    3: "src/classify.py",
+    4: "src/retrieve.py",
+    5: "src/route.py",
+    6: "src/generate.py",
+    7: "src/guardrails.py",
+    8: "src/logging_store.py",
+    9: "src/llm_providers.py",
+    10: "src/classify.py + src/generate.py",
+    11: "src/pipeline.py",
+    12: "src/kill_switch.py",
+    13: "src/api.py",
+    14: "src/metrics.py + grafana/dashboard.json",
+    15: "evaluation/harness.py",
+    16: "evaluation/metrics_calc.py",
+    17: "src/prompts.py",
+    18: ".github/workflows/ci.yml",
+    19: "evaluation/report.py",
+    20: "evaluation/drafts/traceability_check.py",
+    21: "evaluation/run_history.py",
+    22: "scripts/repo_scan.py",
+    23: "docs/ATTRIBUTION.md",
+    24: "scripts/rehearse_clean_checkout.py",
+    25: "src/generate.py + src/guardrails.py",
+    26: "evaluation/drafts/common.py",
+    27: "evaluation/discovery_analysis.py",
+    28: "evaluation/drafts/stage1.py",
+    29: "evaluation/drafts/stage2_prd.py",
+    30: "evaluation/drafts/stage3_prompts.py",
+    31: "evaluation/drafts/stage4_sprint.py",
+    32: "evaluation/drafts/stage5_revision_log.py",
+    33: "evaluation/drafts/governance.py",
+    34: "evaluation/drafts/effort_log.py",
+    35: "evaluation/drafts/report_skeleton.py",
+    36: "evaluation/drafts/video_outline.py",
+    37: "evaluation/check_submission.py",
+    38: "evaluation/drafts/final_checklist.py",
+}
+
 # risk id -> (control identifiers joined by " + ", requirement identifiers)
 RISK_CONTROL_MAP = {
     "R-01": ("confidence_floor_guardrail + routing_threshold", "Requirement 7.8, 5.4"),
