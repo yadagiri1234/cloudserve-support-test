@@ -22,9 +22,12 @@ from src import calibration, config, kill_switch
 from src.classify import Classification, classify
 from src.ingest import NormalisedTicket, normalise
 from src.llm_providers import LLMClient
-from src.logging_store import DecisionLog, DecisionRecord
+from src.generate import GeneratedAnswer, generate, generate_offline
+from src.guardrails import GuardrailReport, run_guardrails
+from src.llm_providers import OfflineModeError, ProviderUnavailableError
+from src.logging_store import DecisionLog, DecisionRecord, build_input_summary
 from src.retrieve import Passage, Retriever
-from src.route import route
+from src.route import EscalationRecord, build_escalation_record, route
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +52,17 @@ class TicketResult:
     unhandled_error: bool = False
     # Filled by the harness: wall-clock seconds for this ticket.
     latency_seconds: float = 0.0
+    # Task 7 outputs. ``action`` is "block" when a guardrail blocked a drafted answer;
+    # ``final_action`` is always the last routing-stage action (auto_respond | escalate).
+    final_action: str = ""
+    customer_text: str = ""  # released answer; empty unless final_action == auto_respond
+    citations: list[tuple[str, str]] = field(default_factory=list)
+    guardrail_results: dict = field(default_factory=dict)
+    escalation: EscalationRecord | None = None  # summary, sources, optional automated draft
+
+    def __post_init__(self) -> None:
+        if not self.final_action:
+            self.final_action = "auto_respond" if self.action == "auto_respond" else "escalate"
 
 
 def ingest_node(raw: Any) -> NormalisedTicket:
@@ -156,7 +170,11 @@ class PipelineState(TypedDict, total=False):
     log_failed: bool
     errored: bool  # a node failed; the error record is the routing record
     done: bool  # routing record written; skip remaining nodes
-    # Task 7 fields: answer text, validation results.
+    answer: GeneratedAnswer
+    guardrail_report: GuardrailReport
+    customer_text: str
+    escalation: EscalationRecord
+    blocked: bool
 
 
 def _write(state: PipelineState, record: DecisionRecord) -> bool:
@@ -292,12 +310,143 @@ def _route(state: PipelineState) -> dict:
             requirement_ids=["8.6"],
         ))
     return {"action": action, "reason": reason, "threshold": decision.threshold_applied,
-            "done": True, "log_failed": state.get("log_failed", False)}
+            "done": action != "auto_respond", "log_failed": state.get("log_failed", False)}
 
 
 def _route_after(state: PipelineState) -> str:
-    # Extension point (task 7): return "generate" when action == "auto_respond".
+    if state.get("action") == "auto_respond" and not state.get("done"):
+        return "generate"
     return "end"
+
+
+def _generate_after(state: PipelineState) -> str:
+    return "end" if state.get("done") else "validate"
+
+
+def _summary(state: PipelineState, reason: str) -> str:
+    ticket, cls = state["ticket"], state.get("classification")
+    head = f"{cls.intent}/{cls.urgency} ticket" if cls else "ticket"
+    snippet = build_input_summary(ticket.body, 200)
+    return f"{head}: {snippet} | escalated because: {reason}"
+
+
+def _escalate_after_route(state: PipelineState, reason: str, draft_text: str | None = None,
+                          *, requirement_ids: list[str] | None = None) -> dict:
+    """Write the final routing-stage ``escalate`` record and finish the ticket.
+
+    The record carries the drafted summary and sources; a draft (if any) is attached to the
+    escalation record marked as an automated draft.
+    """
+    ticket, cls = state["ticket"], state["classification"]
+    passages = state.get("passages") or []
+    esc = build_escalation_record(ticket.ticket_id, _summary(state, reason), passages, draft_text)
+    _write(state, DecisionRecord.create(
+        ticket.ticket_id, "routing", "escalate", body=ticket.body,
+        model={"name": cls.model_name, "version": cls.model_version, "source": cls.source},
+        prediction={"action": "escalate", "intent": cls.intent, "urgency": cls.urgency,
+                    "confidence": cls.confidence, "summary": esc.summary,
+                    "draft_attached": draft_text is not None,
+                    "draft_is_automated": esc.draft_is_automated,
+                    "draft_banner": esc.draft_banner},
+        sources_used=_sources(passages),
+        threshold_applied=state.get("threshold"),
+        prompt_version=cls.prompt_version,
+        reason=reason,
+        requirement_ids=requirement_ids or ["5.6", "6.5", "7.3", "8.4", "25.4"],
+    ))
+    return {"action": "escalate", "reason": reason, "escalation": esc, "done": True,
+            "log_failed": state.get("log_failed", False)}
+
+
+def _generate(state: PipelineState) -> dict:
+    ticket = state["ticket"]
+    passages = state.get("passages") or []
+    client = get_llm_client()
+    source, provider_note = "llm", ""
+    try:
+        if client.is_offline:
+            raise OfflineModeError(f"offline mode: {client.offline_cause}")
+        answer = generate(ticket, passages, client)
+    except OfflineModeError:
+        source = "offline"
+        answer = generate_offline(ticket, passages)
+    except ProviderUnavailableError as exc:
+        # Requirement 9.5: both providers failed, so generation escalates.
+        provider_note = exc.description
+        answer = None
+    if answer is None:
+        reason = f"generation unavailable, both providers failed ({provider_note}); escalated"
+        _write(state, DecisionRecord.create(
+            ticket.ticket_id, "generation", "escalate", body=ticket.body,
+            model={"name": "none", "source": "failed"},
+            prediction={"could_answer": False, "provider_failure": provider_note},
+            sources_used=_sources(passages), threshold_applied=state.get("threshold"),
+            reason=reason, requirement_ids=["9.5", "6.5"],
+        ))
+        return _escalate_after_route(state, reason, requirement_ids=["9.5", "5.6", "8.4"])
+
+    ok = answer.could_answer and not answer.schema_failed
+    if answer.schema_failed:
+        reason = answer.failure_reason
+    elif not answer.could_answer:
+        reason = "generator could not answer from the retrieved documentation; escalated"
+    else:
+        reason = (f"answer generated by {source} generator with {len(answer.citations)} "
+                  "citation(s)")
+    logged = _write(state, DecisionRecord.create(
+        ticket.ticket_id, "generation", "auto_respond" if ok else "escalate", body=ticket.body,
+        model={"name": answer.model_name, "source": source},
+        prediction={"could_answer": answer.could_answer, "schema_failed": answer.schema_failed,
+                    "citations": [list(c) for c in answer.citations],
+                    "dropped_citations": [list(c) for c in answer.dropped_citations]},
+        sources_used=_sources(passages), threshold_applied=state.get("threshold"),
+        prompt_version=answer.prompt_version, reason=reason,
+        requirement_ids=["6.1", "6.4", "6.5", "6.6", "6.7", "8.1"],
+    ))
+    if not logged:
+        return _escalate_after_route(state, LOG_FAILURE_REASON, requirement_ids=["8.6"])
+    if not ok:
+        return _escalate_after_route(state, reason, requirement_ids=["6.5", "6.6", "5.6", "8.4"])
+    return {"answer": answer}
+
+
+def _validate(state: PipelineState) -> dict:
+    ticket, cls = state["ticket"], state["classification"]
+    passages = state.get("passages") or []
+    answer = state["answer"]
+    report = run_guardrails(answer, ticket, passages, cls, state.get("threshold"))
+    results = report.guardrail_results
+    failed = [r.name for r in report.failed]
+
+    def vrecord(action: str, reason: str) -> bool:
+        return _write(state, DecisionRecord.create(
+            ticket.ticket_id, "validation", action, body=ticket.body,
+            model={"name": answer.model_name},
+            prediction={"released": action == "auto_respond", "failed_guardrails": failed},
+            sources_used=_sources(passages), threshold_applied=state.get("threshold"),
+            prompt_version=answer.prompt_version, reason=reason,
+            guardrail_results=results, requirement_ids=["7.3", "7.9", "25.2", "8.1"],
+        ))
+
+    if report.blocked:
+        reason = f"blocked by guardrail(s): {', '.join(failed)}; escalated"
+        vrecord("block", reason)
+        out = _escalate_after_route(state, reason, answer.customer_text)
+        out.update({"guardrail_report": report, "blocked": True})
+        return out
+    # Requirements 12.4 and 12.5: re-check the kill switch immediately before releasing.
+    if kill_switch.is_active():
+        reason = "kill switch activated before release; answer withheld; escalated"
+        vrecord("block", reason)
+        out = _escalate_after_route(state, reason, answer.customer_text,
+                                    requirement_ids=["12.4", "12.5", "8.4"])
+        out.update({"guardrail_report": report, "blocked": True})
+        return out
+    if not vrecord("auto_respond", "all guardrails and the automated-label check passed"):
+        out = _escalate_after_route(state, LOG_FAILURE_REASON, requirement_ids=["8.6"])
+        out["guardrail_report"] = report
+        return out
+    return {"guardrail_report": report, "customer_text": answer.customer_text, "done": True}
 
 
 def _build_graph():
@@ -306,13 +455,15 @@ def _build_graph():
     graph.add_node("classify", _guarded("classify", _classify))
     graph.add_node("retrieve", _guarded("retrieve", _retrieve))
     graph.add_node("route", _guarded("route", _route))
-    # Task 7: add "generate" and "validate" nodes here and route to "generate" from
-    # _route_after when the action is auto_respond; validate then goes to END.
+    graph.add_node("generate", _guarded("generate", _generate))
+    graph.add_node("validate", _guarded("validate", _validate))
     graph.set_entry_point("ingest")
     graph.add_edge("ingest", "classify")
     graph.add_edge("classify", "retrieve")
     graph.add_edge("retrieve", "route")
-    graph.add_conditional_edges("route", _route_after, {"end": END})
+    graph.add_conditional_edges("route", _route_after, {"generate": "generate", "end": END})
+    graph.add_conditional_edges("generate", _generate_after, {"validate": "validate", "end": END})
+    graph.add_edge("validate", END)
     return graph.compile()
 
 
@@ -338,9 +489,21 @@ def process_ticket(raw: Any, decision_log: DecisionLog | None = None) -> TicketR
         sources_used = [(p.doc_id, p.score) for p in passages]
         action = state.get("action", "escalate")
         sources_cited = list(dict.fromkeys(d for d, _ in sources_used))
+        report = state.get("guardrail_report")
+        answer = state.get("answer")
+        blocked = bool(state.get("blocked"))
+        final_action = "auto_respond" if action == "auto_respond" else "escalate"
+        released = final_action == "auto_respond" and not blocked
+        if released and not state.get("customer_text"):
+            final_action, released = "escalate", False  # never report a release without text
         return TicketResult(
             ticket_id=ticket.ticket_id if ticket is not None else _ticket_id(state),
-            action=action,
+            action="block" if blocked else final_action,
+            final_action=final_action,
+            customer_text=state.get("customer_text", "") if released else "",
+            citations=list(answer.citations) if (answer is not None and released) else [],
+            guardrail_results=report.guardrail_results if report is not None else {},
+            escalation=state.get("escalation"),
             intent=cls.intent if cls else FALLBACK_INTENT,
             urgency=cls.urgency if cls else "low",
             confidence=cls.confidence if cls else 0.0,
