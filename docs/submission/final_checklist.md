@@ -42,7 +42,6 @@ Tick each item yourself after you have checked it. Nothing here is ticked for yo
 | declaration.md | 4 |
 | effort_log.md | 114 |
 | fairness_audit.md | 6 |
-| findings.md | 0 |
 | incident_procedure.md | 12 |
 | kill_switch_answers.md | 2 |
 | report_skeleton.md | 31 |

@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # (name, main, argv, files it owns)
     steps: list[tuple[str, Callable[[list[str]], int], list[str]]] = [
-        ("discovery", da.main, ["--input", args.dev_tickets, "--output", str(out_dir)]),
+        ("discovery", da.main, ["--input", args.dev_tickets, "--output", str(evidence)]),  # findings live in evidence, not submission
         ("stage1", stage1.main, ["--input", args.dev_tickets, "--evidence-dir", str(evidence)] + out),
         ("stage2", stage2_prd.main, ["--findings", str(findings)] + spec + out),
         ("stage3", stage3_prompts.main, spec + out),
