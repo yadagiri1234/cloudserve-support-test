@@ -72,6 +72,15 @@ The code in this repository was produced with AI assistance. The tool was **Kiro
 | `evaluation/run_history.py` | Kiro | Evaluation run history |
 | `scripts/build_classifier_tables.py` | Kiro | Builds the offline classifier tables |
 | `scripts/repo_scan.py` | Kiro | Repository scan script |
+| `scripts/rehearse_clean_checkout.py` | Kiro | Clean-checkout rehearsal of the README steps |
+| `evaluation/discovery_analysis.py` | Kiro | Discovery statistics with stable Evidence_IDs |
+| `evaluation/check_submission.py` | Kiro | Submission archive checker |
+| `evaluation/drafts/__init__.py`, `evaluation/drafts/common.py` | Kiro | Shared draft conventions: banner, markers, writer |
+| `evaluation/drafts/build_all.py` | Kiro | Runs discovery and every draft generator |
+| `evaluation/drafts/stage1.py`, `stage2_prd.py`, `stage3_prompts.py`, `stage4_sprint.py`, `stage5_revision_log.py` | Kiro | Stage 1 to 5 workbook drafts |
+| `evaluation/drafts/governance.py` | Kiro | Governance drafts |
+| `evaluation/drafts/effort_log.py`, `report_skeleton.py`, `video_outline.py`, `final_checklist.py` | Kiro | Effort log, report skeleton, video outline, final checklist |
+| `evaluation/drafts/traceability_check.py` | Kiro | Requirements 1 to 38 traceability check |
 | `config/offline_classifier.json`, `config/routing_config.json` | Kiro (generated or drafted) | Offline classifier and routing settings |
 | `prompts/build/PR-01_classify.md`, `prompts/build/PR-03_generate.md`, `prompts/REGISTER.md` | Kiro | Prompt texts and prompt register |
 | `grafana/dashboard.json`, `grafana/prometheus.yml` | Kiro | Monitoring dashboard and scrape configuration |

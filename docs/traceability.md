@@ -75,3 +75,25 @@ These identifiers belong to the same convention. They are used in the requiremen
 | FR-25 | 25 | Automated_Label, human route and automated draft banner (`25.2` and `25.4` are used in code) | `src/config.py`, `src/generate.py`, `src/guardrails.py`, `src/route.py`, `src/pipeline.py` | `tests/test_acceptance.py::test_a7_*` and disclosure tests under `tests/` (file name set by the task that adds them) |
 
 Test file names for FR-22, FR-23 and FR-24 follow the plan in `tasks.md`. The files do not exist yet and are confirmed when those tasks complete.
+
+## 5. Identifiers for Requirements 26 to 38 (documentation track)
+
+The documentation track generates drafts under `docs/submission/` from real data. `FR-nn` identifies Requirement `nn`, as in section 1. These identifiers appear in module docstrings and tasks. They are not written to `requirement_ids`, because the generators do not process tickets. All generator modules share `evaluation/drafts/common.py` (banner, `TODO(user)` markers, suggestion label, marked-region writer).
+
+| FR | Requirement | Behaviour | Generator module | Tests |
+|---|---|---|---|---|
+| FR-26 | 26 | Draft conventions: banner, `TODO(user)` for judgement fields, evidence citations, no fabricated hours, signatures, names or dates | `evaluation/drafts/common.py`, `evaluation/drafts/build_all.py` | `tests/test_draft_conventions.py` |
+| FR-27 | 27 | Discovery statistics from the development tickets with stable Evidence_IDs | `evaluation/discovery_analysis.py` | `tests/test_stage_drafts.py` |
+| FR-28 | 28 | Stage 1 discovery workbook draft | `evaluation/drafts/stage1.py` | `tests/test_stage_drafts.py` |
+| FR-29 | 29 | Stage 2 PRD v1 draft citing Evidence_IDs | `evaluation/drafts/stage2_prd.py` | `tests/test_stage_drafts.py` |
+| FR-30 | 30 | Stage 3 prompt library draft linked to prompt files | `evaluation/drafts/stage3_prompts.py` | `tests/test_stage_drafts.py` |
+| FR-31 | 31 | Stage 4 sprint plan draft from `tasks.md`, no calendar content | `evaluation/drafts/stage4_sprint.py` | `tests/test_stage_drafts.py` |
+| FR-32 | 32 | Stage 5 PRD revision log draft from real spec changes | `evaluation/drafts/stage5_revision_log.py` | `tests/test_stage_drafts.py` |
+| FR-33 | 33 | Governance drafts: risk register, fairness audit, incident procedure, kill switch answers, declaration | `evaluation/drafts/governance.py` | `tests/test_governance_drafts.py` |
+| FR-34 | 34 | Effort log template, write-once, no invented hours | `evaluation/drafts/effort_log.py` | `tests/test_stage_drafts.py`, `tests/test_draft_conventions.py` |
+| FR-35 | 35 | Report skeleton in submission guide order | `evaluation/drafts/report_skeleton.py` | `tests/test_stage_drafts.py` |
+| FR-36 | 36 | Video script outline | `evaluation/drafts/video_outline.py` | `tests/test_stage_drafts.py` |
+| FR-37 | 37 | Submission archive checker | `evaluation/check_submission.py` | `tests/test_check_submission.py` |
+| FR-38 | 38 | Final submission checklist | `evaluation/drafts/final_checklist.py` | `tests/test_stage_drafts.py` |
+
+`tests/test_traceability.py` is planned in task 25.7 and will check the Requirements 1 to 38 coverage table of task 25.6. The other test files above exist. Which test file covers a given draft is confirmed by tasks 25.4 to 25.7.

@@ -187,6 +187,21 @@ The API exposes Prometheus metrics at `/metrics`.
 
 No `docker-compose` file is provided.
 
+## Submission drafts
+
+The generators below build the draft documents for the course submission from the real data in this repository. All output goes to `docs/submission/` (discovery findings go to `docs/evidence/`).
+
+```
+python -m evaluation.discovery_analysis
+python -m evaluation.drafts.build_all --dev-tickets data/development_tickets.json --metrics <metrics.json> --history evaluation/results/run_history.jsonl --spec-dir <spec-dir> --tasks-file <tasks.md> --requirements-file <requirements.md>
+python -m evaluation.check_submission --archive <zip>
+```
+
+- `build_all` runs discovery and every draft generator in order. `--metrics` and `--history` default to the newest `metrics.json` under `evaluation/results/` and to `run_history.jsonl`. `--output-dir` changes the output folder.
+- The `.kiro` spec lives outside this repository, so the Stage 2, 4 and 5 generators take `--spec-dir`, `--tasks-file` and `--requirements-file` to find it.
+- `check_submission` checks the layout of the archive you plan to submit.
+- Every draft needs your review. Each one starts with a draft banner, and every field that needs your judgement (hours, names, dates, signatures, lessons, reasons) holds a `TODO(user)` marker. Fill these in yourself before you submit. Rerunning a generator replaces only the generated region of a file and keeps your edits. The effort log is written once and never overwritten.
+
 ## Maintaining ATTRIBUTION.md
 
 `docs/ATTRIBUTION.md` lists every third-party library, snippet and dataset, and every piece of model-generated code in this repository. Each new third-party or model-generated contribution is added to `docs/ATTRIBUTION.md` in the same change that introduces it, not afterwards. A change that adds a dependency to `requirements.txt`, copies a snippet, or includes model-generated code is incomplete without its attribution entry.
