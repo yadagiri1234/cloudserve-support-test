@@ -117,6 +117,19 @@ ENABLE_RESPONSE_CACHE: bool = _env_bool("ENABLE_RESPONSE_CACHE", True)
 EMBEDDING_MODEL: str = _env_str("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 CONFIDENCE_THRESHOLD: float = _env_float("CONFIDENCE_THRESHOLD", 0.80)
 RETRIEVAL_TOP_K: int = _env_int("RETRIEVAL_TOP_K", 5, minimum=1)
+# Minimum passage score. Chroma cosine scores for loosely related documents sit at
+# 0.31-0.36, so the embedding default is higher than the lexical one. On the development
+# set, 0.4 keeps 328/357 expected-doc hits (0.25 keeps 345). RETRIEVAL_MIN_SCORE
+# overrides both backend defaults.
+RETRIEVAL_MIN_SCORE_EMBEDDING: float = 0.40
+RETRIEVAL_MIN_SCORE_LEXICAL: float = 0.25
+RETRIEVAL_MIN_SCORE: float | None = (
+    _env_float("RETRIEVAL_MIN_SCORE", -1.0)
+    if os.environ.get("RETRIEVAL_MIN_SCORE", "").strip()
+    else None
+)
+if RETRIEVAL_MIN_SCORE is not None and not 0.0 <= RETRIEVAL_MIN_SCORE <= 1.0:
+    RETRIEVAL_MIN_SCORE = None
 
 # --- Admin and service ------------------------------------------------------------------
 
