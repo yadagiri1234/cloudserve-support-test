@@ -30,9 +30,9 @@ FALLBACK_INTENT = "unclear_request"
 URGENCY_LEVELS = ("low", "medium", "high")
 TABLES_PATH = config.REPO_ROOT / "config" / "offline_classifier.json"
 
-# Offline scoring parameters (tuned on development data only; task 9.9 may re-tune).
+# Offline scoring parameters (tuned on development data only via grouped 5-fold CV, task 9.9).
 MIN_SCORE = 0.12  # combined similarity an intent needs to be considered at all
-KEYWORD_WEIGHT = 0.5  # share of the keyword score when embeddings are available
+KEYWORD_WEIGHT = 0.7  # share of the keyword score when embeddings are available
 SOFTMAX_TEMPERATURE = 0.05  # sharpens similarity gaps into a [0, 1] raw confidence
 MAX_ALTERNATIVES = 4
 TICKET_OPEN, TICKET_CLOSE = "<customer_ticket>", "</customer_ticket>"
@@ -137,8 +137,20 @@ def score_intents(text: str, use_embeddings: bool = True) -> tuple[dict[str, flo
 
 
 def score_urgency(text: str, intent: str) -> str:
-    tables = load_tables()["urgency"]
-    vec = _tfidf(tokenize(text), load_tables()["idf"])
+    all_tables = load_tables()
+    tables = all_tables["urgency"]
+    vec = _tfidf(tokenize(text), all_tables["idf"])
+    linear = tables.get("linear")
+    if linear:  # logistic regression over tf-idf terms + intent one-hot (dev-trained)
+        scores = {}
+        for level in URGENCY_LEVELS:
+            w = linear["weights"].get(level, {})
+            scores[level] = (
+                linear["bias"].get(level, 0.0)
+                + sum(v * w.get(t, 0.0) for t, v in vec.items())
+                + w.get("intent=" + intent, 0.0)
+            )
+        return max(URGENCY_LEVELS, key=lambda lv: (scores[lv], -URGENCY_LEVELS.index(lv)))
     scores = {}
     for level in URGENCY_LEVELS:
         prior = tables["intent_prior"].get(intent, {}).get(level, tables["global_prior"][level])

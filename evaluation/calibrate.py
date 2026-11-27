@@ -25,7 +25,7 @@ DEV_PATH = REPO_ROOT / "data" / "development_tickets.json"  # the only dataset r
 OUTPUT_PATH = REPO_ROOT / "config" / "routing_config.json"
 N_FOLDS = 5
 N_BINS = 10
-MIN_BLOCK = 50  # minimum samples per calibration step
+MIN_BLOCK = 80  # minimum samples per calibration step (80 gives <=5pp cross-validated bin error; 100 and 125 do not)
 MAX_BIN_ERROR_PP = 5.0
 THRESHOLD_FLOOR = 0.80  # never derive a threshold below the documented default
 COST_WRONG_AUTO = 5.0  # a wrong auto-answer reaches a customer
@@ -94,21 +94,69 @@ def calibration_table(preds: list[tuple[float, int]]) -> list[dict]:
     return table
 
 
+def _oof_predictions(tickets: list[dict]) -> tuple[list[dict], str]:
+    """Out-of-fold offline predictions: tables are rebuilt from each training fold only.
+
+    Folds are grouped by ticket body because the development set repeats bodies with different
+    subjects; plain k-fold would leak identical text into the held-out fold and report ~100%.
+    """
+    import numpy as np
+    from sklearn.model_selection import StratifiedGroupKFold
+
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import build_classifier_tables as builder
+    from src import classify as cl
+
+    texts = [cl._ticket_text(SimpleNamespace(subject=t.get("subject", ""), body=t.get("body", ""))) for t in tickets]
+    intents = [t["labels"]["intent"] for t in tickets]
+    seen: dict[str, int] = {}
+    groups = [seen.setdefault(t.get("body", ""), len(seen)) for t in tickets]
+    embeddings = None
+    use_emb = cl._embedder() is not None
+    if use_emb:
+        embeddings = cl._embedder().encode(texts, normalize_embeddings=True)
+    real_loader = cl.load_tables
+    out: list[dict | None] = [None] * len(tickets)
+    try:
+        splitter = StratifiedGroupKFold(N_FOLDS, shuffle=True, random_state=0)
+        for train, test in splitter.split(texts, intents, groups):
+            fold = builder.build_tables(
+                [tickets[i] for i in train], use_emb, None if embeddings is None else embeddings[train]
+            )
+            cl.load_tables = lambda fold=fold: fold  # score_intents/score_urgency read this
+            for i in test:
+                c = cl.classify_offline(SimpleNamespace(subject=tickets[i].get("subject", ""), body=tickets[i].get("body", "")))
+                out[i] = {"pred": c.intent, "urgency": c.urgency, "raw": c.confidence,
+                          "margin": round(c.confidence - (c.alternatives[0][1] if c.alternatives else 0.0), 6)}
+    finally:
+        cl.load_tables = real_loader
+    return [o for o in out if o is not None], ("keyword+embedding" if use_emb else "keyword")
+
+
 def main() -> dict:
     tickets = json.loads(DEV_PATH.read_text(encoding="utf-8"))
+    oof_pred, backend = _oof_predictions(tickets)
+    insample = [classify_offline(SimpleNamespace(subject=t.get("subject", ""), body=t.get("body", ""))) for t in tickets]
     rows = []
-    for t in tickets:
-        c = classify_offline(SimpleNamespace(subject=t.get("subject", ""), body=t.get("body", "")))
+    for t, o in zip(tickets, oof_pred):
         lab = t["labels"]
         rows.append({
-            "raw": c.confidence,
-            "ok": int(c.intent == lab["intent"]),
-            "pred": c.intent,
+            "raw": o["raw"],
+            "ok": int(o["pred"] == lab["intent"]),
+            "pred": o["pred"],
             "true": lab["intent"],
+            "urg_ok": int(o["urgency"] == lab["urgency"]),
+            "margin": o["margin"],
             "mnar": bool(lab["must_not_auto_respond"]),
             "route": lab["expected_route"],
         })
-
+    insample_acc = sum(c.intent == t["labels"]["intent"] for c, t in zip(insample, tickets)) / len(tickets)
+    urgency_counts = Counter(t["labels"]["urgency"] for t in tickets)
+    urgency_report = {
+        "held_out_accuracy": round(sum(r["urg_ok"] for r in rows) / len(rows), 4),
+        "majority_class_accuracy": round(max(urgency_counts.values()) / len(tickets), 4),
+        "in_sample_accuracy": round(sum(c.urgency == t["labels"]["urgency"] for c, t in zip(insample, tickets)) / len(tickets), 4),
+    }
     # Must_Not_Auto_Respond classes, from labels (intent is in the class when flagged tickets exist).
     per_intent = defaultdict(Counter)
     for r in rows:
@@ -174,9 +222,8 @@ def main() -> dict:
                       f"{COST_WRONG_AUTO}*wrong_auto_answers + {COST_ESCALATION}*unnecessary_escalations; "
                       f"candidates below {THRESHOLD_FLOOR} are excluded; ties resolve to the lowest threshold.",
             "tradeoff": "A wrong auto-answer reaches a customer (cost 5); an unnecessary escalation costs one "
-                        "human review (cost 1). The offline classifier is ~100% accurate on the dev set (its tables "
-                        "are built from it), so every threshold in the plateau has equal dev cost. The 0.80 floor "
-                        "keeps headroom for weaker LLM confidences. Urgency and answerable_from_docs do not feed "
+                        "human review (cost 1). Costs use out-of-fold (held-out) predictions, not the "
+                        "in-sample fit. The 0.80 floor keeps headroom for weaker LLM confidences. Urgency and answerable_from_docs do not feed "
                         "the router; no-passage retrieval handles unanswerable tickets.",
             "chosen": chosen,
             "auto_precision_at_threshold": None if auto_precision is None else round(auto_precision, 4),
@@ -198,15 +245,23 @@ def main() -> dict:
             "max_abs_bin_error_pp_cross_validated": cv_max_err,
             "max_abs_bin_error_pp_raw": raw_max_err,
             "within_5pp": cv_max_err <= MAX_BIN_ERROR_PP,
-            "note": "Dev accuracy is near 100% (offline tables are derived from the dev set), so calibrated "
-                    "confidence is high; the validation set gives the out-of-sample figure.",
+            "note": "Raw confidences are out-of-fold: the offline tables are rebuilt from each training fold "
+                    "(5 folds grouped by ticket body) and the held-out tickets are scored, so the map reflects "
+                    "held-out agreement and its score margins, not the 100% in-sample fit. The shipped map is "
+                    "an isotonic fit on those out-of-fold pairs; the table above is cross-validated again.",
+            "oof_backend": backend,
         },
+        "intent_accuracy": {
+            "held_out": round(sum(r["ok"] for r in rows) / len(rows), 4),
+            "in_sample": round(insample_acc, 4),
+        },
+        "urgency_accuracy": urgency_report,
         "precision_by_intent": precision,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     print(f"threshold={config['confidence_threshold']} mnar={mnar_classes} flagged={flagged_total}")
-    print(f"cv max bin error {cv_max_err}pp (raw {raw_max_err}pp); accuracy {sum(r['ok'] for r in rows)}/{len(rows)}")
+    print(f"cv max bin error {cv_max_err}pp (raw {raw_max_err}pp); held-out intent accuracy {sum(r['ok'] for r in rows)}/{len(rows)}, in-sample {insample_acc:.4f}; urgency {urgency_report}")
     print(f"wrote {OUTPUT_PATH}")
     return config
 

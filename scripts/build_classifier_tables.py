@@ -16,11 +16,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config  # noqa: E402
-from src.classify import TABLES_PATH, URGENCY_LEVELS, _ticket_text, tokenize  # noqa: E402
+from src.classify import TABLES_PATH, URGENCY_LEVELS, _tfidf, _ticket_text, tokenize  # noqa: E402
 
 DEV_PATH = config.DATA_DIR / "development_tickets.json"
 TOP_TERMS = 250
 MIN_DF = 2
+URGENCY_C = 0.1  # chosen by grouped 5-fold CV on dev (0.03/0.1/0.3 compared)
+URGENCY_PRUNE = 0.01
 
 
 class _T:  # minimal ticket stand-in with the attributes classify reads
@@ -47,8 +49,45 @@ def _centroids(docs: list[dict[str, int]], labels: list[str], idf: dict[str, flo
     return out
 
 
+def _urgency_linear(texts: list[str], intents: list[str], urgencies: list[str], idf: dict) -> dict:
+    """Multinomial logistic regression over tf-idf terms plus the intent one-hot (dev data only).
+
+    Held-out (5-fold, grouped by ticket body) urgency accuracy is a few points above the
+    per-intent prior, so it replaces the centroid score; weights are stored as plain JSON and
+    scored with plain Python at run time (no sklearn needed offline).
+    """
+    from sklearn.feature_extraction import DictVectorizer
+    from sklearn.linear_model import LogisticRegression
+
+    rows = []
+    for text, intent in zip(texts, intents):
+        feats = dict(_tfidf(tokenize(text), idf))
+        feats["intent=" + intent] = 1.0
+        rows.append(feats)
+    vec = DictVectorizer()
+    x = vec.fit_transform(rows)
+    model = LogisticRegression(C=URGENCY_C, max_iter=5000).fit(x, urgencies)
+    names = vec.get_feature_names_out()
+    weights: dict[str, dict[str, float]] = {}
+    for k, level in enumerate(model.classes_):
+        weights[str(level)] = {
+            str(n): round(float(w), 4) for n, w in zip(names, model.coef_[k]) if abs(w) >= URGENCY_PRUNE
+        }
+    bias = {str(lv): round(float(b), 4) for lv, b in zip(model.classes_, model.intercept_)}
+    return {"weights": weights, "bias": bias, "C": URGENCY_C}
+
+
 def build(use_embeddings: bool = True) -> dict:
     records = json.loads(DEV_PATH.read_text(encoding="utf-8"))
+    return build_tables(records, use_embeddings)
+
+
+def build_tables(records: list[dict], use_embeddings: bool = True, embeddings=None) -> dict:
+    """Build the tables from ``records`` (dev tickets or a CV training fold).
+
+    ``embeddings`` optionally supplies pre-computed normalised embeddings aligned with
+    ``records`` so cross-validation does not re-encode.
+    """
     texts = [_ticket_text(_T(r)) for r in records]
     intents = [r["labels"]["intent"] for r in records]
     urgencies = [r["labels"]["urgency"] for r in records]
@@ -91,11 +130,14 @@ def build(use_embeddings: bool = True) -> dict:
         },
         "embedding_model": None,
     }
+    tables["urgency"]["linear"] = _urgency_linear(texts, intents, urgencies, idf)
     if use_embeddings:
         from sentence_transformers import SentenceTransformer
 
-        model = SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
-        emb = model.encode(texts, normalize_embeddings=True)
+        if embeddings is None:
+            model = SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
+            embeddings = model.encode(texts, normalize_embeddings=True)
+        emb = embeddings
         for intent in tables["intents"]:
             rows = [e for e, i in zip(emb, intents) if i == intent]
             mean = [float(sum(col)) / len(rows) for col in zip(*rows)]

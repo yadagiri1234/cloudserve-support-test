@@ -4,66 +4,66 @@
   "confidence_threshold": 0.8,
   "threshold_derivation": {
     "method": "scan 0.50-0.99 on out-of-fold calibrated confidence; minimise 5.0*wrong_auto_answers + 1.0*unnecessary_escalations; candidates below 0.8 are excluded; ties resolve to the lowest threshold.",
-    "tradeoff": "A wrong auto-answer reaches a customer (cost 5); an unnecessary escalation costs one human review (cost 1). The offline classifier is ~100% accurate on the dev set (its tables are built from it), so every threshold in the plateau has equal dev cost. The 0.80 floor keeps headroom for weaker LLM confidences. Urgency and answerable_from_docs do not feed the router; no-passage retrieval handles unanswerable tickets.",
+    "tradeoff": "A wrong auto-answer reaches a customer (cost 5); an unnecessary escalation costs one human review (cost 1). Costs use out-of-fold (held-out) predictions, not the in-sample fit. The 0.80 floor keeps headroom for weaker LLM confidences. Urgency and answerable_from_docs do not feed the router; no-passage retrieval handles unanswerable tickets.",
     "chosen": {
       "threshold": 0.8,
       "auto_responded": 413,
-      "wrong_auto": 0,
+      "wrong_auto": 10,
       "unneeded_escalations": 0,
-      "cost": 0.0
+      "cost": 50.0
     },
-    "auto_precision_at_threshold": 1.0,
+    "auto_precision_at_threshold": 0.9758,
     "auto_respond_with_expected_route_auto_respond": 311,
     "auto_respond_total": 413,
     "candidates_at_selected_neighbourhood": [
       {
         "threshold": 0.77,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.78,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.79,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.8,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.81,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.82,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       },
       {
         "threshold": 0.83,
         "auto_responded": 413,
-        "wrong_auto": 0,
+        "wrong_auto": 10,
         "unneeded_escalations": 0,
-        "cost": 0.0
+        "cost": 50.0
       }
     ]
   },
@@ -98,93 +98,158 @@
   "calibration": {
     "method": "isotonic_laplace",
     "thresholds": [
-      0.830467,
-      0.992645,
-      0.997603,
-      0.999078,
-      0.999515,
-      0.999755,
-      0.999871,
-      0.999922,
-      0.999954,
-      0.999975
+      0.0,
+      0.809592,
+      0.949519,
+      0.982299,
+      0.993325,
+      0.998557
     ],
     "values": [
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769,
-      0.980769
+      0.829268,
+      0.987805,
+      0.987805,
+      0.987805,
+      0.987805,
+      0.990196
     ]
   },
   "calibration_report": {
     "folds": 5,
     "cross_validated_table": [
       {
+        "bin": "0.8-0.9",
+        "count": 101,
+        "mean_confidence": 0.8607,
+        "accuracy": 0.8713,
+        "abs_error_pp": 1.06
+      },
+      {
         "bin": "0.9-1.0",
-        "count": 500,
-        "mean_confidence": 0.9808,
+        "count": 399,
+        "mean_confidence": 0.9878,
         "accuracy": 1.0,
-        "abs_error_pp": 1.92
+        "abs_error_pp": 1.22
       }
     ],
     "raw_table": [
       {
-        "bin": "0.8-0.9",
+        "bin": "0.0-0.1",
+        "count": 1,
+        "mean_confidence": 0.0,
+        "accuracy": 0.0,
+        "abs_error_pp": 0.0
+      },
+      {
+        "bin": "0.1-0.2",
         "count": 3,
-        "mean_confidence": 0.87,
+        "mean_confidence": 0.1389,
+        "accuracy": 0.0,
+        "abs_error_pp": 13.89
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 6,
+        "mean_confidence": 0.2596,
+        "accuracy": 0.5,
+        "abs_error_pp": 24.04
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 8,
+        "mean_confidence": 0.352,
+        "accuracy": 0.75,
+        "abs_error_pp": 39.8
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 16,
+        "mean_confidence": 0.4548,
+        "accuracy": 0.75,
+        "abs_error_pp": 29.52
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 7,
+        "mean_confidence": 0.5763,
         "accuracy": 1.0,
-        "abs_error_pp": 13.0
+        "abs_error_pp": 42.37
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 22,
+        "mean_confidence": 0.6626,
+        "accuracy": 1.0,
+        "abs_error_pp": 33.74
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 16,
+        "mean_confidence": 0.7476,
+        "accuracy": 1.0,
+        "abs_error_pp": 25.24
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 30,
+        "mean_confidence": 0.8598,
+        "accuracy": 1.0,
+        "abs_error_pp": 14.02
       },
       {
         "bin": "0.9-1.0",
-        "count": 497,
-        "mean_confidence": 0.9975,
+        "count": 391,
+        "mean_confidence": 0.9817,
         "accuracy": 1.0,
-        "abs_error_pp": 0.25
+        "abs_error_pp": 1.83
       }
     ],
-    "max_abs_bin_error_pp_cross_validated": 1.92,
-    "max_abs_bin_error_pp_raw": 13.0,
+    "max_abs_bin_error_pp_cross_validated": 1.22,
+    "max_abs_bin_error_pp_raw": 42.37,
     "within_5pp": true,
-    "note": "Dev accuracy is near 100% (offline tables are derived from the dev set), so calibrated confidence is high; the validation set gives the out-of-sample figure."
+    "note": "Raw confidences are out-of-fold: the offline tables are rebuilt from each training fold (5 folds grouped by ticket body) and the held-out tickets are scored, so the map reflects held-out agreement and its score margins, not the 100% in-sample fit. The shipped map is an isotonic fit on those out-of-fold pairs; the table above is cross-validated again.",
+    "oof_backend": "keyword+embedding"
+  },
+  "intent_accuracy": {
+    "held_out": 0.974,
+    "in_sample": 1.0
+  },
+  "urgency_accuracy": {
+    "held_out_accuracy": 0.51,
+    "majority_class_accuracy": 0.452,
+    "in_sample_accuracy": 0.562
   },
   "precision_by_intent": {
     "account_access": {
-      "predicted": 22,
-      "true_positive": 22,
+      "predicted": 24,
+      "true_positive": 21,
       "support": 22,
-      "precision": 1.0,
-      "recall": 1.0,
+      "precision": 0.875,
+      "recall": 0.9545,
       "auto_respond_eligible": true
     },
     "api_key_issue": {
-      "predicted": 18,
-      "true_positive": 18,
+      "predicted": 15,
+      "true_positive": 15,
       "support": 18,
       "precision": 1.0,
-      "recall": 1.0,
+      "recall": 0.8333,
       "auto_respond_eligible": true
     },
     "api_usage_question": {
-      "predicted": 24,
-      "true_positive": 24,
+      "predicted": 21,
+      "true_positive": 21,
       "support": 24,
       "precision": 1.0,
-      "recall": 1.0,
+      "recall": 0.875,
       "auto_respond_eligible": true
     },
     "authentication_failure": {
-      "predicted": 20,
-      "true_positive": 20,
+      "predicted": 18,
+      "true_positive": 18,
       "support": 20,
       "precision": 1.0,
-      "recall": 1.0,
+      "recall": 0.9,
       "auto_respond_eligible": true
     },
     "billing_query": {
@@ -196,11 +261,11 @@
       "auto_respond_eligible": true
     },
     "compliance_request": {
-      "predicted": 26,
-      "true_positive": 26,
+      "predicted": 24,
+      "true_positive": 24,
       "support": 26,
       "precision": 1.0,
-      "recall": 1.0,
+      "recall": 0.9231,
       "auto_respond_eligible": false
     },
     "configuration_help": {
@@ -212,10 +277,10 @@
       "auto_respond_eligible": true
     },
     "data_export": {
-      "predicted": 29,
+      "predicted": 32,
       "true_positive": 29,
       "support": 29,
-      "precision": 1.0,
+      "precision": 0.9062,
       "recall": 1.0,
       "auto_respond_eligible": true
     },
@@ -244,10 +309,10 @@
       "auto_respond_eligible": true
     },
     "feature_request": {
-      "predicted": 20,
+      "predicted": 22,
       "true_positive": 20,
       "support": 20,
-      "precision": 1.0,
+      "precision": 0.9091,
       "recall": 1.0,
       "auto_respond_eligible": false
     },
@@ -268,10 +333,10 @@
       "auto_respond_eligible": true
     },
     "performance_degradation": {
-      "predicted": 23,
+      "predicted": 24,
       "true_positive": 23,
       "support": 23,
-      "precision": 1.0,
+      "precision": 0.9583,
       "recall": 1.0,
       "auto_respond_eligible": true
     },
@@ -284,18 +349,18 @@
       "auto_respond_eligible": true
     },
     "rate_limit": {
-      "predicted": 13,
-      "true_positive": 13,
+      "predicted": 12,
+      "true_positive": 12,
       "support": 13,
       "precision": 1.0,
-      "recall": 1.0,
+      "recall": 0.9231,
       "auto_respond_eligible": true
     },
     "rollback_request": {
-      "predicted": 28,
+      "predicted": 29,
       "true_positive": 28,
       "support": 28,
-      "precision": 1.0,
+      "precision": 0.9655,
       "recall": 1.0,
       "auto_respond_eligible": true
     },
@@ -308,19 +373,19 @@
       "auto_respond_eligible": false
     },
     "sso_configuration": {
-      "predicted": 26,
+      "predicted": 28,
       "true_positive": 26,
       "support": 26,
-      "precision": 1.0,
+      "precision": 0.9286,
       "recall": 1.0,
       "auto_respond_eligible": true
     },
     "unclear_request": {
       "predicted": 15,
-      "true_positive": 15,
+      "true_positive": 14,
       "support": 15,
-      "precision": 1.0,
-      "recall": 1.0,
+      "precision": 0.9333,
+      "recall": 0.9333,
       "auto_respond_eligible": false
     },
     "webhook_issue": {
