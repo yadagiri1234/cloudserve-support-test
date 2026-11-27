@@ -115,7 +115,37 @@ ENABLE_RESPONSE_CACHE: bool = _env_bool("ENABLE_RESPONSE_CACHE", True)
 # --- Retrieval and routing --------------------------------------------------------------
 
 EMBEDDING_MODEL: str = _env_str("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
-CONFIDENCE_THRESHOLD: float = _env_float("CONFIDENCE_THRESHOLD", 0.80)
+ROUTING_CONFIG_PATH: Path = _env_path("ROUTING_CONFIG_PATH", REPO_ROOT / "config" / "routing_config.json")
+
+
+def _load_routing_config() -> dict:
+    """Load the derived routing config (Requirement 5.8); empty dict when missing or invalid."""
+    import json
+
+    try:
+        with open(ROUTING_CONFIG_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+ROUTING_CONFIG: dict = _load_routing_config()
+
+
+def _file_threshold(default: float) -> float:
+    value = ROUTING_CONFIG.get("confidence_threshold")
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return default
+    return float(value) if 0.0 <= value <= 1.0 else default
+
+
+# Precedence: CONFIDENCE_THRESHOLD env var, then routing_config.json, then 0.80.
+CONFIDENCE_THRESHOLD: float = _env_float("CONFIDENCE_THRESHOLD", _file_threshold(0.80))
+_raw_mnar = ROUTING_CONFIG.get("must_not_auto_respond_classes")
+MUST_NOT_AUTO_RESPOND_CLASSES: tuple[str, ...] = (
+    tuple(str(c) for c in _raw_mnar) if isinstance(_raw_mnar, list) else ()
+)
 RETRIEVAL_TOP_K: int = _env_int("RETRIEVAL_TOP_K", 5, minimum=1)
 # Minimum passage score. Chroma cosine scores for loosely related documents sit at
 # 0.31-0.36, so the embedding default is higher than the lexical one. On the development

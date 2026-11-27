@@ -1,0 +1,335 @@
+{
+  "derived_from": "data/development_tickets.json",
+  "ticket_count": 500,
+  "confidence_threshold": 0.8,
+  "threshold_derivation": {
+    "method": "scan 0.50-0.99 on out-of-fold calibrated confidence; minimise 5.0*wrong_auto_answers + 1.0*unnecessary_escalations; candidates below 0.8 are excluded; ties resolve to the lowest threshold.",
+    "tradeoff": "A wrong auto-answer reaches a customer (cost 5); an unnecessary escalation costs one human review (cost 1). The offline classifier is ~100% accurate on the dev set (its tables are built from it), so every threshold in the plateau has equal dev cost. The 0.80 floor keeps headroom for weaker LLM confidences. Urgency and answerable_from_docs do not feed the router; no-passage retrieval handles unanswerable tickets.",
+    "chosen": {
+      "threshold": 0.8,
+      "auto_responded": 413,
+      "wrong_auto": 0,
+      "unneeded_escalations": 0,
+      "cost": 0.0
+    },
+    "auto_precision_at_threshold": 1.0,
+    "auto_respond_with_expected_route_auto_respond": 311,
+    "auto_respond_total": 413,
+    "candidates_at_selected_neighbourhood": [
+      {
+        "threshold": 0.77,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.78,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.79,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.81,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.82,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      },
+      {
+        "threshold": 0.83,
+        "auto_responded": 413,
+        "wrong_auto": 0,
+        "unneeded_escalations": 0,
+        "cost": 0.0
+      }
+    ]
+  },
+  "must_not_auto_respond_classes": [
+    "compliance_request",
+    "feature_request",
+    "security_incident",
+    "unclear_request"
+  ],
+  "must_not_auto_respond_counts": {
+    "flagged_tickets": 87,
+    "classes": {
+      "compliance_request": {
+        "flagged": 26,
+        "total": 26
+      },
+      "feature_request": {
+        "flagged": 20,
+        "total": 20
+      },
+      "security_incident": {
+        "flagged": 26,
+        "total": 26
+      },
+      "unclear_request": {
+        "flagged": 15,
+        "total": 15
+      }
+    },
+    "classes_with_unflagged_tickets": []
+  },
+  "calibration": {
+    "method": "isotonic_laplace",
+    "thresholds": [
+      0.830467,
+      0.992645,
+      0.997603,
+      0.999078,
+      0.999515,
+      0.999755,
+      0.999871,
+      0.999922,
+      0.999954,
+      0.999975
+    ],
+    "values": [
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769,
+      0.980769
+    ]
+  },
+  "calibration_report": {
+    "folds": 5,
+    "cross_validated_table": [
+      {
+        "bin": "0.9-1.0",
+        "count": 500,
+        "mean_confidence": 0.9808,
+        "accuracy": 1.0,
+        "abs_error_pp": 1.92
+      }
+    ],
+    "raw_table": [
+      {
+        "bin": "0.8-0.9",
+        "count": 3,
+        "mean_confidence": 0.87,
+        "accuracy": 1.0,
+        "abs_error_pp": 13.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 497,
+        "mean_confidence": 0.9975,
+        "accuracy": 1.0,
+        "abs_error_pp": 0.25
+      }
+    ],
+    "max_abs_bin_error_pp_cross_validated": 1.92,
+    "max_abs_bin_error_pp_raw": 13.0,
+    "within_5pp": true,
+    "note": "Dev accuracy is near 100% (offline tables are derived from the dev set), so calibrated confidence is high; the validation set gives the out-of-sample figure."
+  },
+  "precision_by_intent": {
+    "account_access": {
+      "predicted": 22,
+      "true_positive": 22,
+      "support": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "api_key_issue": {
+      "predicted": 18,
+      "true_positive": 18,
+      "support": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "api_usage_question": {
+      "predicted": 24,
+      "true_positive": 24,
+      "support": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "authentication_failure": {
+      "predicted": 20,
+      "true_positive": 20,
+      "support": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "billing_query": {
+      "predicted": 24,
+      "true_positive": 24,
+      "support": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "compliance_request": {
+      "predicted": 26,
+      "true_positive": 26,
+      "support": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": false
+    },
+    "configuration_help": {
+      "predicted": 17,
+      "true_positive": 17,
+      "support": 17,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "data_export": {
+      "predicted": 29,
+      "true_positive": 29,
+      "support": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "data_residency": {
+      "predicted": 29,
+      "true_positive": 29,
+      "support": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "database_issue": {
+      "predicted": 26,
+      "true_positive": 26,
+      "support": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "deployment_failure": {
+      "predicted": 27,
+      "true_positive": 27,
+      "support": 27,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "feature_request": {
+      "predicted": 20,
+      "true_positive": 20,
+      "support": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": false
+    },
+    "integration_help": {
+      "predicted": 21,
+      "true_positive": 21,
+      "support": 21,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "onboarding": {
+      "predicted": 22,
+      "true_positive": 22,
+      "support": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "performance_degradation": {
+      "predicted": 23,
+      "true_positive": 23,
+      "support": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "quota_or_overage": {
+      "predicted": 23,
+      "true_positive": 23,
+      "support": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "rate_limit": {
+      "predicted": 13,
+      "true_positive": 13,
+      "support": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "rollback_request": {
+      "predicted": 28,
+      "true_positive": 28,
+      "support": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "security_incident": {
+      "predicted": 26,
+      "true_positive": 26,
+      "support": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": false
+    },
+    "sso_configuration": {
+      "predicted": 26,
+      "true_positive": 26,
+      "support": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    },
+    "unclear_request": {
+      "predicted": 15,
+      "true_positive": 15,
+      "support": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": false
+    },
+    "webhook_issue": {
+      "predicted": 21,
+      "true_positive": 21,
+      "support": 21,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auto_respond_eligible": true
+    }
+  }
+}
