@@ -26,7 +26,7 @@ REQUIRED_TOP_FOLDERS = ["01_Video", "02_Report", "03_Workbooks", "04_Source_Code
 SOURCE_CODE_DIR = "04_Source_Code"
 REQUIRED_SOURCE_ENTRIES = [
     "README.md", "requirements.txt", "src", "prompts", "tests",
-    "evaluation", "docs", "data", ".github/workflows",
+    "evaluation", "docs", "data", ".github/workflows", ".env.example",
 ]
 WORKBOOK_COUNT = 5
 MAX_SCAN_BYTES = 2 * 1024 * 1024
@@ -87,15 +87,12 @@ def check_source_code_layout(entries: list[str]) -> list[CheckFinding]:
     rel = [e[len(prefix):] for e in _norm(entries) if e.startswith(prefix) and e != prefix]
     findings = []
     for req in REQUIRED_SOURCE_ENTRIES:
-        if req in ("README.md", "requirements.txt"):
+        if req in ("README.md", "requirements.txt", ".env.example"):
             ok = req in rel
         else:
             ok = any(r.startswith(req + "/") for r in rel)
         if not ok:
             findings.append(CheckFinding(CHECK_LAYOUT, f"{prefix}{req} (missing)"))
-    for r in rel:
-        if r == ".env.example":
-            findings.append(CheckFinding(CHECK_LAYOUT, prefix + r))
     return findings
 
 
@@ -124,7 +121,9 @@ def check_forbidden_and_secrets(entries: list[str],
             findings.append(CheckFinding(CHECK_FORBIDDEN, p))
     for path, text in (texts or {}).items():
         norm = path.replace("\\", "/")
-        for f in scan_content(text, False, norm):
+        # Placeholders (your-...-here) are allowed only in the committed .env.example.
+        allow = _source_relative(norm) == ".env.example"
+        for f in scan_content(text, allow, norm):
             findings.append(CheckFinding(CHECK_SECRET, f"{norm}:{f.line} ({f.pattern})"))
     return findings
 

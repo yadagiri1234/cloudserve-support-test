@@ -15,8 +15,9 @@ MAX_DATA_FILE_BYTES = 1_048_576
 MAX_SCAN_BYTES = 2 * 1024 * 1024
 REQUIRED_TOP_LEVEL = [
     "README.md", "requirements.txt", "src", "prompts",
-    "tests", "evaluation", "docs", "data", ".github/workflows",
+    "tests", "evaluation", "docs", "data", ".github/workflows", ".env.example",
 ]
+ENV_EXAMPLE = ".env.example"
 
 # Placeholder marker, excluded only when allow_placeholders=True.
 PLACEHOLDER_RE = re.compile(r"your-[A-Za-z0-9_.-]*-here", re.IGNORECASE)
@@ -62,9 +63,57 @@ def forbidden_tracked(paths: list[str]) -> list[str]:
     for p in paths:
         norm = p.replace("\\", "/")
         name = norm.rsplit("/", 1)[-1]
-        if name == ".env" or name.startswith(".env.") or norm.startswith("storage/"):
+        is_env = name == ".env" or name.startswith(".env.")
+        if (is_env and name != ENV_EXAMPLE) or norm.startswith("storage/"):
             bad.append(p)
     return bad
+
+
+def parse_env_example(text: str) -> dict[str, str]:
+    """Map variable name to value for the active ``NAME=value`` lines of an env template."""
+    values: dict[str, str] = {}
+    for line in text.splitlines():
+        m = re.match(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$", line)
+        if m:
+            values[m.group(1)] = m.group(2).strip().strip("\"'")
+    return values
+
+
+def _commented_names(text: str) -> set[str]:
+    return set(re.findall(r"^\s*#\s*([A-Z][A-Z0-9_]*)\s*=", text, re.M))
+
+
+def _is_placeholder_value(value: str) -> bool:
+    return value == "" or re.fullmatch(PLACEHOLDER_RE.pattern, value, re.IGNORECASE) is not None
+
+
+@dataclass(frozen=True)
+class EnvIssue:
+    kind: str  # "missing" or "non_placeholder_secret"
+    variable: str
+
+    def __str__(self) -> str:
+        return f"{ENV_EXAMPLE}: {self.kind}: {self.variable}"
+
+
+def env_example_issues(text: str, variables, secret_variables) -> list[EnvIssue]:
+    """Variables absent from the template and secrets holding a non-placeholder value.
+
+    ``variables`` is a name collection, or a mapping whose value ``None`` marks an optional
+    variable that may stay commented out (``# NAME=``). Issues name the variable only and
+    never contain its value.
+    """
+    parsed = parse_env_example(text)
+    commented = _commented_names(text)
+    issues: list[EnvIssue] = []
+    for name in sorted(variables):
+        optional = isinstance(variables, dict) and variables[name] is None
+        if name not in parsed and not (optional and name in commented):
+            issues.append(EnvIssue("missing", name))
+    for name in sorted(secret_variables):
+        if name in parsed and not _is_placeholder_value(parsed[name]):
+            issues.append(EnvIssue("non_placeholder_secret", name))
+    return issues
 
 
 def oversize_data_files(paths_with_sizes: dict[str, int]) -> list[str]:
@@ -95,7 +144,7 @@ def tracked_files(repo_root: Path) -> list[Path]:
 
 def _placeholders_allowed(rel: str) -> bool:
     rel = rel.replace("\\", "/")
-    return rel == "README.md" or rel.startswith("docs/")
+    return rel in ("README.md", ENV_EXAMPLE) or rel.startswith("docs/")
 
 
 def scan_tracked_files(repo_root: Path) -> list[Finding]:
@@ -161,7 +210,7 @@ def main() -> int:
         files = tracked_files(repo_root)
         rels = [p.as_posix() for p in files]
         for p in forbidden_tracked(rels):
-            problems.append(f"{p}: forbidden tracked file (.env or storage/)")
+            problems.append(f"{p}: forbidden tracked file (.env variant or storage/)")
         sizes = {}
         for rel in rels:
             try:
@@ -175,6 +224,14 @@ def main() -> int:
             problems.append(f"{m}: required top-level entry missing")
         for e in gitignore_missing(repo_root):
             problems.append(f".gitignore: does not list {e}")
+        example = repo_root / ENV_EXAMPLE
+        if example.is_file():
+            sys.path.insert(0, str(repo_root))
+            from src.config import CONFIG_ENV_VARS, CONFIG_SECRET_VARS
+            text = example.read_text(encoding="utf-8")
+            problems.extend(
+                str(i) for i in env_example_issues(text, CONFIG_ENV_VARS, CONFIG_SECRET_VARS)
+            )
         problems.extend(str(f) for f in scan_tracked_files(repo_root))
         problems.extend(str(f) for f in scan_history(repo_root))
     except RuntimeError as exc:

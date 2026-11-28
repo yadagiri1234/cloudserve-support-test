@@ -63,13 +63,14 @@ def test_allow_placeholders_does_not_hide_real_keys():
 def test_placeholder_rule_is_readme_and_docs_only():
     assert rs._placeholders_allowed("README.md")
     assert rs._placeholders_allowed("docs/guide.md")
+    assert rs._placeholders_allowed(".env.example")
     for p in ("src/config.py", "tests/test_x.py", "data/a.json", "docs_extra/a.md",
-              "sub/README.md", ".github/workflows/ci.yml"):
+              "sub/README.md", "sub/.env.example", ".github/workflows/ci.yml"):
         assert not rs._placeholders_allowed(p), p
 
 
 @pytest.mark.parametrize("path", [
-    ".env", ".env.local", ".env.example", "sub/.env", "sub/.env.production",
+    ".env", ".env.local", "sub/.env", "sub/.env.production", "sub/.env.example.bak",
     "storage/decisions.db", "storage/chroma/x.bin",
 ])
 def test_forbidden_tracked_flags(path):
@@ -78,7 +79,7 @@ def test_forbidden_tracked_flags(path):
 
 def test_forbidden_tracked_allows_normal_files():
     assert rs.forbidden_tracked(["README.md", "src/config.py", "data/a.json",
-                                 "src/environment.py"]) == []
+                                 "src/environment.py", ".env.example"]) == []
 
 
 def test_oversize_data_files():
@@ -95,8 +96,9 @@ def test_missing_top_level():
     assert rs.missing_top_level(set(rs.REQUIRED_TOP_LEVEL)) == []
     assert rs.missing_top_level(set(rs.REQUIRED_TOP_LEVEL) - {"docs"}) == ["docs"]
     assert set(rs.missing_top_level(set())) == set(rs.REQUIRED_TOP_LEVEL)
-    assert len(rs.REQUIRED_TOP_LEVEL) == 9
-    assert ".env.example" not in rs.REQUIRED_TOP_LEVEL
+    assert len(rs.REQUIRED_TOP_LEVEL) == 10
+    assert ".env.example" in rs.REQUIRED_TOP_LEVEL
+    assert rs.missing_top_level(set(rs.REQUIRED_TOP_LEVEL) - {".env.example"}) == [".env.example"]
 
 
 def test_gitignore_missing(tmp_path):

@@ -32,6 +32,7 @@ def good_entries() -> dict[str, str]:
         "04_Source_Code/docs/d.md": "docs",
         "04_Source_Code/data/t.json": "{}",
         "04_Source_Code/.github/workflows/.gitkeep": "",
+        "04_Source_Code/.env.example": "OPENROUTER_API_KEY=your-openrouter-key-here\n",
     }
     for i in range(1, cs.WORKBOOK_COUNT + 1):
         files[f"03_Workbooks/Stage_{i}.docx"] = "wb"
@@ -99,17 +100,43 @@ def test_source_layout_passes():
     assert cs.check_source_code_layout(list(good_entries())) == []
 
 
-def test_source_layout_missing_entry_and_env_example_fail(tmp_path, capsys):
+def test_source_layout_missing_entry_fails(tmp_path, capsys):
     files = {k: v for k, v in good_entries().items()
              if not k.startswith("04_Source_Code/prompts/")}
-    files["04_Source_Code/.env.example"] = "KEY=your-key-here"
     code, out = run(build(tmp_path, files), capsys)
     assert code == 1
-    # .env.example is also a forbidden .env variant, so the forbidden check fires too.
     assert cs.CHECK_LAYOUT in checks_of(out)
     assert "04_Source_Code/prompts (missing)" in out
-    assert "04_Source_Code/.env.example" in out
 
+
+def test_missing_env_example_fails_naming_the_path(tmp_path, capsys):
+    files = good_entries()
+    del files["04_Source_Code/.env.example"]
+    code, out = run(build(tmp_path, files), capsys)
+    assert code == 1
+    assert checks_of(out) == {cs.CHECK_LAYOUT}
+    assert "04_Source_Code/.env.example (missing)" in out
+
+
+def test_env_example_with_placeholders_is_allowed_but_other_files_are_not(tmp_path, capsys):
+    assert cs.check_forbidden_and_secrets(
+        ["04_Source_Code/.env.example"],
+        {"04_Source_Code/.env.example": "OPENROUTER_API_KEY=your-openrouter-key-here\n"},
+    ) == []
+    files = good_entries()
+    files["04_Source_Code/src/leak.py"] = "api_key = " + "your-" + "openrouter-key-here\n"
+    code, out = run(build(tmp_path, files), capsys)
+    assert code == 1
+    assert "04_Source_Code/src/leak.py:1" in out
+
+
+def test_env_example_with_a_real_looking_key_fails(tmp_path, capsys):
+    files = good_entries()
+    files["04_Source_Code/.env.example"] = f"OPENROUTER_API_KEY={SECRET_VALUE}\n"
+    code, out = run(build(tmp_path, files), capsys)
+    assert code == 1
+    assert "04_Source_Code/.env.example:1" in out
+    assert SECRET_VALUE not in out
 
 # --- forbidden content and secrets (37.4, 37.8) ---------------------------
 
@@ -120,6 +147,7 @@ def test_forbidden_and_secrets_pass():
 
 @pytest.mark.parametrize("extra", [
     "04_Source_Code/.env",
+    "04_Source_Code/.env.local",
     "04_Source_Code/storage/chroma/x.bin",
     "04_Source_Code/.venv/lib/x.py",
 ])
