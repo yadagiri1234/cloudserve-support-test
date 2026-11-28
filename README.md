@@ -38,31 +38,15 @@ Expected result: pip finishes with "Successfully installed ..." and no error.
 
 ### Step 3. Create the local `.env` file
 
-The command below writes a `.env` file with the default value of every variable listed in [Configuration](#configuration), and a placeholder for each secret.
+Copy the committed template `.env.example` to `.env`, then fill in the values you want to change. The template lists every variable in [Configuration](#configuration) with its default value and a placeholder for each secret.
 
 ```bash rehearse
-cat > .env <<'EOF'
-LLM_PROVIDER=openrouter
-LLM_FALLBACK_PROVIDER=groq
-OPENROUTER_API_KEY=your-openrouter-key-here
-GROQ_API_KEY=your-groq-key-here
-MODEL_NAME=meta-llama/llama-3.1-8b-instruct
-FALLBACK_MODEL_NAME=llama-3.1-8b-instant
-LLM_TIMEOUT_SECONDS=20
-LLM_MAX_RETRIES=3
-ENABLE_RESPONSE_CACHE=true
-EMBEDDING_MODEL=all-MiniLM-L6-v2
-RETRIEVAL_TOP_K=5
-ADMIN_TOKEN=your-token-here
-API_HOST=127.0.0.1
-API_PORT=8000
-LOG_LEVEL=INFO
-EOF
+cp .env.example .env
 ```
 
-Expected result: a `.env` file exists in the repository root. Placeholder values count as "no key configured", so the System stays in Offline_Mode until you replace them with real keys.
+Expected result: a `.env` file exists in the repository root. Placeholder values count as "no key configured", so the System stays in Offline_Mode until you replace them with real keys. `.env` stays git-ignored and untracked.
 
-Windows (PowerShell) alternative: create `.env` in a text editor and paste the lines above.
+Windows (PowerShell) alternative: `Copy-Item .env.example .env`. In Windows `cmd`: `copy .env.example .env`.
 
 ### Step 4. Start the API
 
@@ -96,7 +80,7 @@ Offline_Mode is on when neither the primary nor the fallback LLM provider has a 
 
 All settings are environment variables read by `src/config.py` (and the provider keys by `src/llm_providers.py`). A `.env` file in the repository root is loaded when it exists; real environment variables take precedence. Relative paths resolve against the repository root.
 
-`.env` is local, git-ignored and never committed. There is no `.env.example` in this repository: create `.env` from the list below (Step 3 writes it for you). Replace each `your-...-here` placeholder with your own value, and never put a real secret in the README, in `docs/`, or in a commit.
+`.env` is local, git-ignored and never committed. `.env.example` is committed and lists every variable below with its default (Step 3 copies it to `.env`). `RETRIEVAL_MIN_SCORE` stays commented out there because setting it overrides the per-backend defaults. Replace each `your-...-here` placeholder with your own value, and never put a real secret in the README, in `docs/`, or in a commit.
 
 ### Secrets
 

@@ -179,6 +179,46 @@ API_PORT: int = _env_int("API_PORT", 8000, minimum=1)
 LOG_LEVEL: str = _env_str("LOG_LEVEL", "INFO").upper()
 
 
+# --- Registry of every environment variable this module reads ---------------------------
+# Single source for `.env.example`, the README variable list and their completeness checks
+# (Requirements 1.3, 22.9). Maps variable name to its default as written in `.env.example`;
+# None means the variable is optional and stays commented out there. Keep it in step with
+# the reads above.
+
+CONFIG_ENV_VARS: dict[str, str | None] = {
+    "LLM_PROVIDER": "openrouter",
+    "LLM_FALLBACK_PROVIDER": "groq",
+    "OPENROUTER_API_KEY": "your-openrouter-key-here",
+    "GROQ_API_KEY": "your-groq-key-here",
+    "MODEL_NAME": "meta-llama/llama-3.1-8b-instruct",
+    "FALLBACK_MODEL_NAME": "llama-3.1-8b-instant",
+    "LLM_TIMEOUT_SECONDS": "20",
+    "LLM_MAX_RETRIES": "3",
+    "ENABLE_RESPONSE_CACHE": "true",
+    "EMBEDDING_MODEL": "all-MiniLM-L6-v2",
+    "ROUTING_CONFIG_PATH": "config/routing_config.json",
+    "CONFIDENCE_THRESHOLD": "0.80",
+    "RETRIEVAL_TOP_K": "5",
+    "RETRIEVAL_MIN_SCORE": None,
+    "DATA_DIR": "data",
+    "CORPUS_PATH": "data/documentation.json",
+    "PROMPTS_DIR": "prompts",
+    "STORAGE_DIR": "storage",
+    "DECISIONS_DB_PATH": "storage/decisions.db",
+    "CHROMA_PATH": "storage/chroma",
+    "KILL_SWITCH_PATH": "storage/kill_switch.flag",
+    "KILL_SWITCH_AUDIT_PATH": "storage/kill_switch_audit.log",
+    "RUN_HISTORY_PATH": "evaluation/results/run_history.jsonl",
+    "ADMIN_TOKEN": "your-token-here",
+    "API_HOST": "127.0.0.1",
+    "API_PORT": "8000",
+    "LOG_LEVEL": "INFO",
+}
+
+# The subset of CONFIG_ENV_VARS that holds a secret; only a placeholder may be committed.
+CONFIG_SECRET_VARS: tuple[str, ...] = ("OPENROUTER_API_KEY", "GROQ_API_KEY", "ADMIN_TOKEN")
+
+
 def ensure_storage_dir() -> Path:
     """Create the storage directory on first use and return it."""
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)

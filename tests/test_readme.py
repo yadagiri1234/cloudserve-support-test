@@ -21,7 +21,7 @@ TEST_COMMAND = "python -m pytest tests/ -v"
 REQUIRED_STEPS = [
     ("clone/venv", [r"git clone", r"python -m venv"]),
     ("install", [r"pip install -r requirements\.txt"]),
-    ("create .env", [r"\.env"]),
+    ("create .env", [r"^(cp|copy)\s+\.env\.example\s+\.env\s*$"]),
     ("start api", [r"python -m src\.api"]),
     ("harness", [r"python -m evaluation\.harness\b.*--input\s+\S+.*--output\s+\S+"]),
     ("tests", [r"python -m pytest tests/ -v"]),
@@ -236,9 +236,7 @@ pip install -r requirements.txt
 Expected result: ok.
 
 ```bash rehearse
-cat > .env <<'EOF'
-A=1
-EOF
+cp .env.example .env
 ```
 
 Expected result: ok.
@@ -325,3 +323,18 @@ def test_synthetic_variable_mismatches_detected():
     assert any("C_VAR" in p for p in problems)  # None vs empty string
     assert "missing from README: Z" in compare_variables({**cfg, "Z": "1"}, doc)
     assert any("default mismatch for A_VAR" in p for p in compare_variables({**cfg, "A_VAR": "y"}, doc))
+
+
+def test_step_3_copies_env_example(readme_text):
+    step3 = rehearse_blocks(readme_text)[2][0]
+    assert step3.strip() == "cp .env.example .env"
+    assert ".env.example" in readme_text
+
+
+def test_config_registry_matches_variables_read_and_readme(readme_text):
+    from src.config import CONFIG_ENV_VARS, CONFIG_SECRET_VARS
+
+    cfg = config_variables(CONFIG.read_text(encoding="utf-8"))
+    assert set(CONFIG_ENV_VARS) == set(cfg)
+    assert set(CONFIG_SECRET_VARS) <= set(CONFIG_ENV_VARS)
+    assert set(CONFIG_ENV_VARS) == set(readme_variables(readme_text))
