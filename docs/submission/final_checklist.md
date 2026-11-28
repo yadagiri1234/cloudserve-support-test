@@ -48,8 +48,8 @@ Tick each item yourself after you have checked it. Nothing here is ticked for yo
 | risk_register.md | 8 |
 | stage_1_discovery.md | 308 |
 | stage_2_prd_v1.md | 110 |
-| stage_3_prompt_library.md | 1519 |
-| stage_4_sprint_plan.md | 365 |
+| stage_3_prompt_library.md | 1522 |
+| stage_4_sprint_plan.md | 375 |
 | stage_5_prd_revision_log.md | 127 |
 | video_outline.md | 7 |
 <!-- GENERATED:END -->
