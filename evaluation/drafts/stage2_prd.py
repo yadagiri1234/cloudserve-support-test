@@ -155,6 +155,18 @@ def parse_register(text: str) -> list[dict]:
     return rows
 
 
+_SYMBOL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def _symbol_file(name: str) -> str:
+    """Return the ``src/`` file that defines top-level symbol ``name``, or ''."""
+    pat = re.compile(rf"^(?:def |class )?{re.escape(name)}\b", re.M)
+    for f in sorted((ROOT / "src").glob("*.py")):
+        if pat.search(f.read_text(encoding="utf-8")):
+            return f"src/{f.name}"
+    return ""
+
+
 def parse_traceability(text: str) -> dict[int, dict[str, list[str]]]:
     """Map requirement number -> source modules and tests from docs/traceability.md."""
     out: dict[int, dict[str, list[str]]] = {}
@@ -170,6 +182,10 @@ def parse_traceability(text: str) -> dict[int, dict[str, list[str]]]:
             d = out.setdefault(int(n), {"modules": [], "tests": []})
             for key, val in (("modules", mods), ("tests", tests)):
                 for item in re.findall(r"`([^`]+)`", val):
+                    if key == "modules" and _SYMBOL.fullmatch(item):
+                        item = _symbol_file(item)  # symbols are not modules
+                        if not item:
+                            continue
                     if item not in d[key]:
                         d[key].append(item)
     return out

@@ -140,7 +140,7 @@ One row per requirement identifier. Prompt identifiers come from `prompts/REGIST
 | FR-19 | EV-064, EV-065, EV-066, EV-067, EV-071, EV-072, EV-073, EV-122, EV-126, EV-127 (source: findings.json, Evidence_IDs) | none | none | none |
 | FR-20 | NO EVIDENCE - user to justify or remove | none | none | none |
 | FR-21 | NO EVIDENCE - user to justify or remove | none | evaluation/run_history.py, evaluation/harness.py | tests/ |
-| FR-22 | NO EVIDENCE - user to justify or remove | none | scripts/repo_scan.py, .env.example, src/config.py, CONFIG_ENV_VARS, CONFIG_SECRET_VARS, .gitignore, .github/workflows/ci.yml | tests/test_repo_hygiene.py |
+| FR-22 | NO EVIDENCE - user to justify or remove | none | scripts/repo_scan.py, .env.example, src/config.py, .gitignore, .github/workflows/ci.yml | tests/test_repo_hygiene.py |
 | FR-23 | NO EVIDENCE - user to justify or remove | none | docs/ATTRIBUTION.md | tests/test_attribution.py |
 | FR-24 | NO EVIDENCE - user to justify or remove | none | README.md, requirements.txt, src/config.py, src/logging_store.py, evaluation/harness.py, .github/workflows/ci.yml, .env.example | tests/test_acceptance.py::test_a1_*, tests/test_readme.py |
 | FR-25 | NO EVIDENCE - user to justify or remove | PR-03 v1.0 | src/guardrails.py, src/pii.py, src/pipeline.py, src/config.py, src/generate.py, src/route.py | tests/test_acceptance.py::test_a7_*, tests/ |
