@@ -39,7 +39,7 @@ Optional Grafana and Prometheus are used through the configuration files in `gra
 |---|---|---|---|
 | Ticket and documentation datasets: `development_tickets.json`, `validation_tickets.json`, `documentation.json`, `ground_truth_responses.json` | `data/` | CloudServe capstone pack (`05_Datasets`) | Course-provided material; used for this course project under the course terms |
 | Example snippets adapted from the pack's Setup Guide and Evaluation Framework (configuration, ingestion/retrieval and evaluation-metric examples) | `src/config.py`, `src/ingest.py`, `src/retrieve.py`, `evaluation/` | CloudServe capstone pack (`03_Reference/Setup_Guide.docx`, `03_Reference/Evaluation_Framework.docx`) | Course-provided material; adapted, not copied verbatim where the original pins conflicted (see `requirements.txt` header) |
-| Environment variable template and original dependency list | `.env` layout, `requirements.txt` | CloudServe capstone pack (`06_Configuration`) | Course-provided material; adapted |
+| Environment variable template and original dependency list | `.env.example` layout, `requirements.txt` | CloudServe capstone pack (`06_Configuration`) | Course-provided material; adapted |
 | Embedding model `all-MiniLM-L6-v2` | `src/ingest.py`, `src/retrieve.py` (via sentence-transformers) | https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 | Apache-2.0 per the model card (verify at the source URL) |
 
 ## 3. Model-generated code

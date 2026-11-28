@@ -1,8 +1,9 @@
 ﻿"""Clean-checkout rehearsal (Requirements 1.1, 1.2, 1.5, 1.6, 15.4, 18.1, 24.5, 24.6).
 
 Clones the repository into a temporary directory, extracts the fenced command blocks tagged
-``rehearse`` from README.md in order, and runs them in a fresh virtual environment with no
-``.env`` and blank API keys (Offline_Mode). Stops at the first failing step, exits non-zero
+``rehearse`` from README.md in order, and runs them in a fresh virtual environment with
+no ``.env`` of its own (step 3 copies the committed ``.env.example``, which holds only
+placeholders) and blank API keys (Offline_Mode). Stops at the first failing step, exits non-zero
 naming it, and appends a dated entry to ``docs/rehearsal_log.md``.
 
 Special handling of README commands (cross-platform, no shell needed):
@@ -10,6 +11,7 @@ Special handling of README commands (cross-platform, no shell needed):
 * ``cd ...``                          -> ignored (every command runs in the clone).
 * ``. .venv/bin/activate`` and friends -> the venv's bin/Scripts dir is prepended to PATH.
 * ``cat > FILE <<'TAG' ... TAG``      -> the heredoc is written to FILE by Python.
+* ``cp SRC DST`` / ``copy SRC DST``   -> copied inside the clone by Python.
 * ``python -m src.api``               -> started in the background on a free port (API_PORT),
                                          ``/health`` is polled, then the server is stopped.
 
@@ -199,6 +201,10 @@ def run_step(step: Step, ctx: Context, source: str, skip_install: bool) -> None:
             continue
         if argv[:2] == ["git", "clone"]:
             continue  # the clone was performed by the script before step 1
+        if argv[0] in ("cp", "copy") and len(argv) == 3:
+            shutil.copyfile(ctx.clone / argv[1], ctx.clone / argv[2])
+            print(f"    copied {argv[1]} to {argv[2]}")
+            continue
         if argv[:3] == ["python", "-m", "src.api"]:
             _start_and_probe_api(argv, ctx)
             continue

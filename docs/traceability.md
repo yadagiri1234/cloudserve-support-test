@@ -69,9 +69,9 @@ These identifiers belong to the same convention. They are used in the requiremen
 | FR | Requirement | Behaviour | Source modules | Tests |
 |---|---|---|---|---|
 | FR-21 | 21 | Run provenance and append-only run history, `--run-count` | `evaluation/run_history.py`, `evaluation/harness.py` | run-history tests under `tests/` (file name set by the task that adds them) |
-| FR-22 | 22 | Secret_Scan, `.env` and `storage/` untracked, `data/` file size limit, required top-level layout | `scripts/repo_scan.py`, `.gitignore`, `.github/workflows/ci.yml` | `tests/test_repo_hygiene.py` (planned) |
+| FR-22 | 22 | Secret_Scan, `.env` and `storage/` untracked, `.env.example` committed and complete (placeholders only), `data/` file size limit, required top-level layout | `scripts/repo_scan.py`, `.env.example`, `src/config.py` (`CONFIG_ENV_VARS`, `CONFIG_SECRET_VARS`), `.gitignore`, `.github/workflows/ci.yml` | `tests/test_repo_hygiene.py` (planned) |
 | FR-23 | 23 | Attribution of third-party and model-generated code | `docs/ATTRIBUTION.md` | `tests/test_attribution.py` (planned) |
-| FR-24 | 24 | Newcomer README and clean-checkout rehearsal | `README.md`, `.github/workflows/ci.yml` | `tests/test_readme.py` (planned) |
+| FR-24 | 24 | Newcomer README (step 3 copies `.env.example`) and clean-checkout rehearsal | `README.md`, `.env.example`, `.github/workflows/ci.yml` | `tests/test_readme.py` (planned) |
 | FR-25 | 25 | Automated_Label, human route and automated draft banner (`25.2` and `25.4` are used in code) | `src/config.py`, `src/generate.py`, `src/guardrails.py`, `src/route.py`, `src/pipeline.py` | `tests/test_acceptance.py::test_a7_*` and disclosure tests under `tests/` (file name set by the task that adds them) |
 
 Test file names for FR-22, FR-23 and FR-24 follow the plan in `tasks.md`. The files do not exist yet and are confirmed when those tasks complete.
@@ -93,7 +93,7 @@ The documentation track generates drafts under `docs/submission/` from real data
 | FR-34 | 34 | Effort log template, write-once, no invented hours | `evaluation/drafts/effort_log.py` | `tests/test_stage_drafts.py`, `tests/test_draft_conventions.py` |
 | FR-35 | 35 | Report skeleton in submission guide order | `evaluation/drafts/report_skeleton.py` | `tests/test_stage_drafts.py` |
 | FR-36 | 36 | Video script outline | `evaluation/drafts/video_outline.py` | `tests/test_stage_drafts.py` |
-| FR-37 | 37 | Submission archive checker | `evaluation/check_submission.py` | `tests/test_check_submission.py` |
+| FR-37 | 37 | Submission archive checker (`04_Source_Code` requires `.env.example`, forbids `.env`) | `evaluation/check_submission.py` | `tests/test_check_submission.py` |
 | FR-38 | 38 | Final submission checklist | `evaluation/drafts/final_checklist.py` | `tests/test_stage_drafts.py` |
 
 `tests/test_traceability.py` is planned in task 25.7 and will check the Requirements 1 to 38 coverage table of task 25.6. The other test files above exist. Which test file covers a given draft is confirmed by tasks 25.4 to 25.7.
@@ -104,7 +104,7 @@ One row per requirement. `Task` lists the main implementing tasks of `tasks.md` 
 
 | Requirement | Design component | Task | Source module | Test |
 | --- | --- | --- | --- | --- |
-| 1 | Configuration and setup (components 13, 16) | 1.1, 13.2, 13.5 | requirements.txt + src/config.py | tests/test_acceptance.py::test_a1_harness_runs_on_tiny_fixture |
+| 1 | Configuration and setup (components 13, 16) | 1.1, 13.2, 13.5, 27.1 | requirements.txt + src/config.py | tests/test_acceptance.py::test_a1_harness_runs_on_tiny_fixture |
 | 2 | 1. Ingest | 2.1, 2.2 | src/ingest.py | tests/test_acceptance.py::test_a2_four_channels_normalise_to_one_representation |
 | 3 | 2. Classifier | 5.8, 5.12, 5.19 | src/classify.py | tests/test_acceptance.py::test_a3_classification_has_intent_urgency_and_bounded_confidence |
 | 4 | 3. Retriever | 3.1, 3.2, 5.14 | src/retrieve.py | tests/test_acceptance.py::test_a4_retrieval_passages_resolve_to_corpus |
@@ -125,9 +125,9 @@ One row per requirement. `Task` lists the main implementing tasks of `tasks.md` 
 | 19 | 17. Fairness and tier reporting | 5.14, 7.5, 9.2 | evaluation/report.py | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
 | 20 | 25. Traceability completeness checker | 13.3, 13.4, 25.3 | evaluation/drafts/traceability_check.py | tests/test_coverage.py::test_each_acceptance_criterion_maps_to_an_existing_test |
 | 21 | 13. Evaluation harness and run history | 9.3, 9.11 | evaluation/run_history.py | tests/test_acceptance.py::test_a10_metrics_report_files_produced |
-| 22 | 14. Repository scanner | 1.1, 13.1, 13.6 | scripts/repo_scan.py | tests/test_repo_hygiene.py::test_no_secrets_in_tracked_files |
+| 22 | 14. Repository scanner | 1.1, 13.1, 13.6, 27.1 | scripts/repo_scan.py | tests/test_repo_hygiene.py::test_no_secrets_in_tracked_files |
 | 23 | 15. Attribution | 13.2, 13.10, 13.11 | docs/ATTRIBUTION.md | tests/test_attribution.py::test_attribution_file_has_content |
-| 24 | 16. README and clean-checkout rehearsal | 13.2, 13.5, 13.13 | scripts/rehearse_clean_checkout.py | tests/test_readme.py::test_rehearse_steps_in_order_with_expected_result |
+| 24 | 16. README and clean-checkout rehearsal | 13.2, 13.5, 13.13, 27.1 | scripts/rehearse_clean_checkout.py | tests/test_readme.py::test_rehearse_steps_in_order_with_expected_result |
 | 25 | 5. Generator; 6. Validator / Guardrails | 1.1, 5.14, 7.1 | src/generate.py + src/guardrails.py | tests/test_acceptance.py::test_a7_pipeline_escalates_when_guardrail_blocks |
 | 26 | 18. Draft conventions module | 15.1, 16.6, 18.1 | evaluation/drafts/common.py | tests/test_draft_conventions.py::test_every_generated_draft_starts_with_banner |
 | 27 | 19. Discovery analysis script | 16.1, 25.2 | evaluation/discovery_analysis.py | tests/test_stage_drafts.py::test_findings_define_evidence_ids |
@@ -140,5 +140,5 @@ One row per requirement. `Task` lists the main implementing tasks of `tasks.md` 
 | 34 | 22. Effort log generator | 21.2, 25.1, 25.2 | evaluation/drafts/effort_log.py | tests/test_draft_conventions.py::test_generated_drafts_hold_only_blank_todo_or_suggestion_values |
 | 35 | 23. Report skeleton and video outline generators | 21.3, 23.1, 25.1 | evaluation/drafts/report_skeleton.py | tests/test_draft_conventions.py::test_generated_format_figures_are_labelled |
 | 36 | 23. Report skeleton and video outline generators | 21.4, 23.1, 25.2 | evaluation/drafts/video_outline.py | tests/test_draft_conventions.py::test_generated_format_figures_are_labelled |
-| 37 | 24. Archive checker and final checklist | 22.1, 22.2 | evaluation/check_submission.py | tests/test_check_submission.py::test_passing_archive_exits_zero |
+| 37 | 24. Archive checker and final checklist | 22.1, 22.2, 27.1 | evaluation/check_submission.py | tests/test_check_submission.py::test_passing_archive_exits_zero |
 | 38 | 24. Archive checker and final checklist | 22.6, 25.1, 25.2 | evaluation/drafts/final_checklist.py | tests/test_draft_conventions.py::test_every_generator_produced_a_draft |

@@ -28,3 +28,10 @@ def test_python_after_activation_is_the_venv_interpreter_by_absolute_path(tmp_pa
     rc._activate(ctx)
     # A bare "python" would be looked up in the parent's PATH on Windows, not the venv's.
     assert rc._resolve(["python", "-m", "src.api"], ctx) == [str(exe), "-m", "src.api"]
+
+
+def test_step_3_copies_env_example_inside_the_clone(tmp_path):
+    (tmp_path / ".env.example").write_text("OPENROUTER_API_KEY=your-openrouter-key-here\n", encoding="utf-8")
+    step = rc.Step(3, "Create the local .env file", ["cp .env.example .env"])
+    rc.run_step(step, _ctx(tmp_path), str(tmp_path), skip_install=True)
+    assert (tmp_path / ".env").read_text(encoding="utf-8") == (tmp_path / ".env.example").read_text(encoding="utf-8")

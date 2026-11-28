@@ -112,11 +112,11 @@ The dashboard is `grafana/dashboard.json`. Import it into Grafana and point it a
 `scripts/repo_scan.py` is the Secret_Scan and layout check (Requirement 22). pytest (`tests/test_repo_hygiene.py`) and the CI workflow (`.github/workflows/`) both run it, so both apply the same rules. It fails when:
 
 - a tracked file (or the git history) matches a key-like pattern (OpenRouter, `sk-`, Groq `gsk_`, AWS key IDs, PEM private key headers, or a credential assignment). Findings report the file, line and pattern name, never the matched value.
-- `.env` or any file under `storage/` is tracked.
+- `.env`, any `.env.*` variant other than `.env.example`, or any file under `storage/` is tracked.
 - a tracked file under `data/` is larger than 1 MB.
-- a required top-level entry is missing: `README.md`, `requirements.txt`, `src/`, `prompts/`, `tests/`, `evaluation/`, `docs/`, `data/`, `.github/workflows/`.
+- a required top-level entry is missing: `README.md`, `requirements.txt`, `src/`, `prompts/`, `tests/`, `evaluation/`, `docs/`, `data/`, `.github/workflows/`, `.env.example`.
 
-`.env` and `storage/` are listed in `.gitignore`.
+`.env` and `storage/` are listed in `.gitignore`. `.env.example` is committed, scanned with placeholders allowed, and checked against `CONFIG_ENV_VARS` and `CONFIG_SECRET_VARS` in `src/config.py` by `env_example_issues()`, which names a missing variable or a non-placeholder secret and never prints a value.
 
 ## 8. Kill switch and storage
 
